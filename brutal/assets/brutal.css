@@ -1,0 +1,15 @@
+/*! BRUTAL - a generic neo-brutalist stylesheet.
+ *
+ * Everything lives in cascade layers, so any unlayered CSS in your project
+ * wins over this library without !important.
+ *
+ * Use this file for everything, or link only the modules you need
+ * (tokens.css is required by all of them).
+ */
+@layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
+
+@import url("tokens.css");
+@import url("base.css");
+@import url("components.css");
+@import url("overlays.css");
+@import url("patterns.css");

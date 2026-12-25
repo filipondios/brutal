@@ -1,0 +1,209 @@
+/*! BRUTAL components - opt-in classes. Nothing here styles an element
+ * unless you add an nb-* class (or ARIA role inside an nb-* component).
+ */
+@layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
+
+@layer nb.components {
+  /* Neutral surfaces reset contextual colors (see "tones" below). */
+  :where(.nb-box, .nb-card, .nb-alert, .nb-btn, .nb-badge, .nb-menu, .nb-empty, .nb-stat) {
+    --nb-ink: var(--nb-theme-ink);
+    --nb-ink-muted: var(--nb-theme-ink-muted);
+    --nb-ink-inverse: var(--nb-bg);
+    --nb-border: var(--nb-theme-border);
+    --nb-link: var(--nb-theme-link);
+  }
+
+  /* ---------- Layout primitives ---------- */
+  .nb-container { width: min(75rem, 100% - 2rem); margin-inline: auto; }
+  .nb-stack { display: flex; flex-direction: column; gap: var(--nb-gap, var(--nb-space-5)); }
+  .nb-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-gap, var(--nb-space-4)); }
+  .nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--nb-min, 16rem), 100%), 1fr)); gap: var(--nb-gap, var(--nb-space-5)); }
+  :where(.nb-stack, .nb-cluster, .nb-grid) > * { margin-block: 0; }
+
+  /* ---------- Containers ---------- */
+  .nb-box, .nb-card {
+    background: var(--nb-fill, var(--nb-surface));
+    color: var(--nb-ink);
+    border: var(--nb-bw) solid var(--nb-border);
+    border-radius: var(--nb-radius);
+    box-shadow: var(--nb-shadow-md) var(--nb-shadow-md) 0 var(--nb-shadow);
+    padding: var(--nb-space-5);
+  }
+  .nb-card { display: flex; flex-direction: column; gap: var(--nb-space-4); }
+  .nb-card > * { margin-block: 0; }
+  .nb-card__footer { margin-top: auto; }
+  .nb-box--flat { box-shadow: none; }
+  :is(a, button).nb-card { text-decoration: none; text-align: start; transition: translate var(--nb-fast) var(--nb-ease), box-shadow var(--nb-fast) var(--nb-ease); }
+  :is(a, button).nb-card:hover { translate: -3px -3px; box-shadow: var(--nb-shadow-lg) var(--nb-shadow-lg) 0 var(--nb-shadow); }
+  .nb-frame { border: var(--nb-bw) solid var(--nb-border); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
+
+  /* ---------- Buttons ---------- */
+  .nb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nb-space-2);
+    min-height: 2.75rem;
+    padding: .55rem 1rem;
+    background: var(--nb-fill, var(--nb-surface));
+    color: var(--nb-ink);
+    border: var(--nb-bw) solid var(--nb-border);
+    border-radius: var(--nb-radius);
+    box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow);
+    font: 800 .85rem var(--nb-font-mono);
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: translate var(--nb-fast) var(--nb-ease), box-shadow var(--nb-fast) var(--nb-ease);
+  }
+  .nb-btn:visited { color: var(--nb-ink); }
+  .nb-btn:hover { background: var(--nb-fill, var(--nb-primary)); color: var(--nb-on-accent); translate: -2px -2px; box-shadow: var(--nb-shadow-md) var(--nb-shadow-md) 0 var(--nb-shadow); }
+  .nb-btn:active, .nb-btn[aria-pressed="true"] { translate: var(--nb-shadow-sm) var(--nb-shadow-sm); box-shadow: 0 0 0 var(--nb-shadow); }
+  .nb-btn:is(:disabled, [aria-disabled="true"]) { opacity: .55; border-style: dashed; box-shadow: none; translate: none; cursor: not-allowed; }
+  .nb-btn--sm { min-height: 2rem; padding: .25rem .65rem; font-size: .75rem; }
+  .nb-btn--lg { min-height: 3.5rem; padding: .85rem 1.5rem; font-size: 1rem; }
+  .nb-btn--icon { width: 2.75rem; padding: 0; }
+  .nb-btn[aria-busy="true"]::before { content: ""; width: .8em; height: .8em; background: currentColor; animation: nb-spin 1s steps(8) infinite; }
+
+  /* ---------- Small labels ---------- */
+  .nb-badge {
+    display: inline-block;
+    justify-self: start;
+    align-self: flex-start;
+    padding: .1rem .5rem;
+    background: var(--nb-fill, var(--nb-surface));
+    color: var(--nb-ink);
+    border: var(--nb-bw-thin) solid var(--nb-border);
+    font: 800 .75rem/1.6 var(--nb-font-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .nb-badge--solid { background: var(--nb-ink); color: var(--nb-ink-inverse); border-color: var(--nb-ink); }
+
+  /* ---------- Alerts ---------- */
+  .nb-alert {
+    display: flex;
+    gap: var(--nb-space-4);
+    align-items: flex-start;
+    padding: var(--nb-space-4);
+    background: var(--nb-fill, var(--nb-surface-info));
+    color: var(--nb-ink);
+    border: var(--nb-bw) solid var(--nb-border);
+    box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow);
+  }
+  .nb-alert > * { margin-block: 0; }
+
+  /* ---------- Forms ---------- */
+  .nb-field { display: flex; flex-direction: column; gap: var(--nb-space-2); min-width: 0; }
+  .nb-field > label { font: 800 .8rem var(--nb-font-mono); text-transform: uppercase; }
+  .nb-field > :is(input:not([type="checkbox"], [type="radio"], [type="color"]), select, textarea) { width: 100%; }
+  .nb-hint { font-size: .85rem; color: var(--nb-ink-muted); }
+  .nb-error { padding: .25rem .5rem; background: var(--nb-danger); color: var(--nb-on-accent); border: var(--nb-bw-thin) solid var(--nb-on-accent); font-weight: 700; font-size: .85rem; }
+  .nb-check { display: flex; align-items: center; gap: var(--nb-space-3); }
+  .nb-switch {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 3.25rem;
+    height: 1.75rem;
+    margin: 0;
+    background: var(--nb-surface);
+    border: var(--nb-bw) solid var(--nb-theme-border);
+    border-radius: var(--nb-radius);
+    cursor: pointer;
+  }
+  .nb-switch::before { content: ""; position: absolute; inset: 3px auto 3px 3px; width: 1rem; height: auto; clip-path: none; scale: 1; background: var(--nb-theme-ink); transition: translate var(--nb-slow) var(--nb-ease); }
+  .nb-switch:checked { background: var(--nb-success); }
+  .nb-switch:checked::before { translate: 1.5rem; background: var(--nb-on-accent); }
+
+  /* ---------- Navigation ---------- */
+  .nb-header { position: sticky; top: 0; z-index: 20; background: var(--nb-surface); border-bottom: var(--nb-bw) solid var(--nb-border); }
+  .nb-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-space-3); }
+  .nb-nav ul { display: contents; }
+  .nb-nav li { list-style: none; margin: 0; }
+  .nb-nav a {
+    display: inline-block;
+    padding: .35rem .7rem;
+    color: var(--nb-ink);
+    border: var(--nb-bw-thin) solid var(--nb-border);
+    font: 800 .8rem var(--nb-font-mono);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: translate var(--nb-fast) var(--nb-ease), box-shadow var(--nb-fast) var(--nb-ease);
+  }
+  .nb-nav a:hover { background: var(--nb-primary); color: var(--nb-on-accent); translate: -2px -2px; box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
+  .nb-nav a[aria-current] { background: var(--nb-ink); color: var(--nb-ink-inverse); border-color: var(--nb-ink); }
+
+  .nb-tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: var(--nb-space-2); padding-inline: var(--nb-space-3); }
+  .nb-tabs [role="tab"] { box-shadow: none; translate: none; border-bottom: 0; background: var(--nb-surface); color: var(--nb-theme-ink); }
+  .nb-tabs [role="tab"][aria-selected="true"] { background: var(--nb-primary); color: var(--nb-on-accent); border-color: var(--nb-theme-border); padding-bottom: .9rem; margin-bottom: 0; }
+  .nb-tabs [role="tab"][aria-selected="false"] { margin-top: .35rem; }
+  .nb-tabs [role="tabpanel"] { padding: var(--nb-space-5); background: var(--nb-surface); color: var(--nb-theme-ink); border: var(--nb-bw) solid var(--nb-theme-border); box-shadow: var(--nb-shadow-md) var(--nb-shadow-md) 0 var(--nb-shadow); }
+
+  .nb-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: var(--nb-space-2); padding: 0; list-style: none; font: 700 .85rem var(--nb-font-mono); }
+  .nb-breadcrumbs li { margin: 0; }
+  .nb-breadcrumbs li + li::before { content: "/"; margin-inline-end: var(--nb-space-2); color: var(--nb-ink-muted); }
+
+  .nb-pagination { display: flex; flex-wrap: wrap; gap: var(--nb-space-3); padding: 0; list-style: none; }
+  .nb-pagination li { margin: 0; }
+  .nb-pagination [aria-current="page"] { background: var(--nb-ink); color: var(--nb-ink-inverse); }
+
+  .nb-menu { display: flex; flex-wrap: wrap; gap: var(--nb-space-3); margin: 0; padding: 0; list-style: none; }
+  .nb-menu li { margin: 0; }
+
+  .nb-skip-link { position: absolute; left: var(--nb-space-4); top: -10rem; z-index: 100; }
+  .nb-skip-link:focus { top: var(--nb-space-4); }
+
+  /* ---------- Data display ---------- */
+  .nb-table-wrap { overflow-x: auto; padding: 0 var(--nb-shadow-md) var(--nb-shadow-md) 0; }
+  .nb-stat { display: flex; flex-direction: column; padding: var(--nb-space-4); background: var(--nb-fill, var(--nb-surface)); color: var(--nb-ink); border: var(--nb-bw) solid var(--nb-border); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
+  .nb-stat__value { font: 900 2.25rem/1.1 var(--nb-font-display); }
+  .nb-stat__label { font: 700 .75rem var(--nb-font-mono); text-transform: uppercase; }
+  .nb-avatar { display: inline-grid; place-items: center; width: 3rem; height: 3rem; object-fit: cover; background: var(--nb-fill, var(--nb-secondary)); color: var(--nb-on-accent); border: var(--nb-bw) solid var(--nb-theme-border); font-family: var(--nb-font-display); }
+  .nb-empty { display: grid; justify-items: center; gap: var(--nb-space-4); padding: var(--nb-space-7) var(--nb-space-5); text-align: center; color: var(--nb-ink); border: var(--nb-bw) dashed var(--nb-border); }
+  .nb-empty > * { margin: 0; }
+
+  /* ---------- Meter: <div class="nb-meter" role="meter" style="--nb-value: 68%"> ---------- */
+  .nb-meter { height: 1.75rem; background: var(--nb-surface); border: var(--nb-bw) solid var(--nb-theme-border); border-radius: var(--nb-radius); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); overflow: hidden; }
+  .nb-meter::before { content: ""; display: block; width: var(--nb-value, 0%); height: 100%; background: var(--nb-meter-color, var(--nb-success)); border-inline-end: var(--nb-bw) solid var(--nb-on-accent); transition: width var(--nb-slow); }
+  .nb-meter--warning { --nb-meter-color: var(--nb-warning); }
+  .nb-meter--danger { --nb-meter-color: var(--nb-danger); }
+
+  /* ---------- Loading ---------- */
+  .nb-spinner { display: inline-block; width: 2rem; height: 2rem; background: var(--nb-primary); border: var(--nb-bw) solid var(--nb-theme-border); animation: nb-spin 1s steps(8) infinite; }
+  .nb-skeleton { display: block; min-height: 1rem; background: repeating-linear-gradient(-45deg, var(--nb-surface) 0 12px, var(--nb-surface-alt) 12px 24px); background-size: 200% 100%; border: var(--nb-bw-thin) solid var(--nb-theme-border); animation: nb-skeleton 1.2s linear infinite; }
+
+  /* ---------- Tones: add to any box, card, button, badge, alert, stat ----------
+     A tone paints the fill AND re-points text, link and border colors,
+     so everything inside stays readable in both themes. */
+  :is(.nb-tone-primary, .nb-tone-secondary, .nb-tone-accent, .nb-tone-success, .nb-tone-warning, .nb-tone-danger) {
+    --nb-ink: var(--nb-on-accent);
+    --nb-ink-muted: #2b2b2b;
+    --nb-ink-inverse: #ffffff;
+    --nb-link: var(--nb-on-accent);
+    --nb-link-visited: var(--nb-on-accent);
+    --nb-border: var(--nb-on-accent);
+    background: var(--nb-fill);
+    color: var(--nb-ink);
+  }
+  .nb-tone-primary { --nb-fill: var(--nb-primary); }
+  .nb-tone-secondary { --nb-fill: var(--nb-secondary); }
+  .nb-tone-accent { --nb-fill: var(--nb-accent); }
+  .nb-tone-success { --nb-fill: var(--nb-success); }
+  .nb-tone-warning { --nb-fill: var(--nb-warning); }
+  .nb-tone-danger { --nb-fill: var(--nb-danger); }
+
+  /* ---------- Motion ---------- */
+  .nb-enter { animation: nb-enter var(--nb-slow) var(--nb-ease) backwards; }
+  @keyframes nb-enter { from { opacity: 0; translate: 0 1rem; } }
+  @keyframes nb-spin { to { rotate: 1turn; } }
+  @keyframes nb-skeleton { to { background-position: -67.88px 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nb-spinner, .nb-skeleton, .nb-enter, .nb-btn[aria-busy="true"]::before { animation: none; }
+  }
+  @media (forced-colors: active) {
+    .nb-switch::before { background: CanvasText; }
+    .nb-meter::before { background: Highlight; }
+  }
+}

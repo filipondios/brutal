@@ -1,0 +1,101 @@
+/*! BRUTAL tokens - the only file every other module needs.
+ * Override any --nb-* variable in your own CSS to re-theme.
+ *
+ * Theme: follows the operating system. Force one with
+ * data-theme="light" or data-theme="dark" on <html> or on any subtree.
+ */
+@layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
+
+/* Lets single-element variables (--nb-fill) stay off descendants. */
+@property --nb-fill { syntax: "*"; inherits: false; }
+
+@layer nb.tokens {
+  :where(:root) { color-scheme: light dark; }
+  :where([data-theme="light"]) { color-scheme: light; }
+  :where([data-theme="dark"]) { color-scheme: dark; }
+
+  :where(:root, [data-theme]) {
+    /* Neutrals. Dark mode: each level is clearly lighter than the one below. */
+    --nb-bg:          light-dark(#f3efe4, #121217);
+    --nb-surface:     light-dark(#ffffff, #22222c);
+    --nb-surface-alt: light-dark(#fff3b8, #343444);
+    --nb-surface-info: light-dark(#d8f3ff, #17394a);
+    --nb-theme-ink:       light-dark(#111111, #f6f4ee);
+    --nb-theme-ink-muted: light-dark(#4a473f, #c9c6d3);
+    --nb-theme-border:    light-dark(#111111, #e9e6f2);
+    /* In dark mode the shadow differs from the border, so depth stays readable. */
+    --nb-shadow:          light-dark(#111111, #77729c);
+    --nb-theme-link:      light-dark(#1414c8, #8adcff);
+    --nb-link-visited:    light-dark(#6d1b91, #dcb4ff);
+    --nb-backdrop:        light-dark(rgb(17 17 17 / .7), rgb(0 0 0 / .78));
+
+    /* Accent fills. Text on them is always --nb-on-accent. */
+    --nb-primary:   light-dark(#ffde00, #ffd91f);
+    --nb-secondary: light-dark(#29d3ff, #52d2fa);
+    --nb-accent:    light-dark(#ff6b98, #ff85a9);
+    --nb-success:   light-dark(#9cff3f, #a5ee62);
+    --nb-warning:   light-dark(#ff9a4d, #ffa862);
+    --nb-danger:    light-dark(#ff6464, #ff7d7d);
+    --nb-on-accent: #111111;
+
+    /* Contextual colors: components read these; tones and surfaces reassign them. */
+    --nb-ink: var(--nb-theme-ink);
+    --nb-ink-muted: var(--nb-theme-ink-muted);
+    --nb-ink-inverse: var(--nb-bg);
+    --nb-border: var(--nb-theme-border);
+    --nb-link: var(--nb-theme-link);
+  }
+
+  :where(:root) {
+    /* Shape */
+    --nb-bw: 3px;
+    --nb-bw-thin: 2px;
+    --nb-radius: 0px;
+    --nb-radio-radius: 50%;
+    --nb-shadow-sm: 3px;
+    --nb-shadow-md: 5px;
+    --nb-shadow-lg: 10px;
+
+    /* Spacing. Gaps between shadowed boxes should be at least --nb-space-5. */
+    --nb-space-1: .25rem;
+    --nb-space-2: .5rem;
+    --nb-space-3: .75rem;
+    --nb-space-4: 1rem;
+    --nb-space-5: 1.5rem;
+    --nb-space-6: 2rem;
+    --nb-space-7: 3rem;
+
+    /* Type */
+    --nb-font-sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --nb-font-display: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
+    --nb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Code surfaces (editor and terminal share these), dark in both page themes.
+       Palette: "Sunset" theme for Helix by Egor Afanasin, https://github.com/pithecantrope/sunset */
+    --nb-code-bg:        #111111;
+    --nb-code-panel:     #222222;
+    --nb-code-selection: #333333;
+    --nb-code-comment:   #777777;
+    --nb-code-text:      #eeeeee;
+    --nb-code-attn:      #ee1111;
+    --nb-code-fire:      #ee7711;
+    --nb-code-rose:      #ee7777;
+    --nb-code-peach:     #eebb77;
+    --nb-code-pink:      #eeaaaa;
+    --nb-code-wood:      #997755;
+    --nb-code-grass:     #66cc33;
+    --nb-code-mud:       #aacc77;
+    --nb-code-sun:       #eeee11;
+    --nb-code-sky:       #77aaaa;
+    --nb-code-wine:      #775599;
+
+    /* Motion */
+    --nb-fast: 90ms;
+    --nb-slow: 220ms;
+    --nb-ease: cubic-bezier(.2, .9, .3, 1.4);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(:root) { --nb-fast: 0ms; --nb-slow: 0ms; }
+  }
+}

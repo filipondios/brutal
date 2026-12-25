@@ -1,0 +1,122 @@
+/*! BRUTAL overlays - modal, drawer, dropdown, popover, tooltip, toast.
+ * behaviors.js adds the few things HTML cannot do by itself.
+ */
+@layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
+
+@layer nb.overlays {
+  /* ---------- Modal (<dialog class="nb-modal">) ---------- */
+  .nb-modal, .nb-drawer, .nb-popover {
+    --nb-ink: var(--nb-theme-ink);
+    --nb-ink-muted: var(--nb-theme-ink-muted);
+    --nb-ink-inverse: var(--nb-bg);
+    --nb-border: var(--nb-theme-border);
+    --nb-link: var(--nb-theme-link);
+    background: var(--nb-surface);
+    color: var(--nb-ink);
+    border: var(--nb-bw) solid var(--nb-border);
+    box-shadow: var(--nb-shadow-lg) var(--nb-shadow-lg) 0 var(--nb-shadow);
+  }
+  .nb-modal::backdrop, .nb-drawer::backdrop { background: var(--nb-backdrop); }
+  .nb-modal__header { display: flex; align-items: start; justify-content: space-between; gap: var(--nb-space-4); margin-bottom: var(--nb-space-4); }
+  .nb-modal__header > * { margin: 0; }
+  .nb-modal__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nb-space-4); margin-top: var(--nb-space-5); }
+  .nb-modal[open] { animation: nb-pop var(--nb-slow) var(--nb-ease); }
+
+  /* ---------- Drawer (<dialog class="nb-drawer">) ---------- */
+  .nb-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(24rem, 90vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: var(--nb-space-5);
+    border-width: 0 0 0 var(--nb-bw);
+    box-shadow: none;
+    overflow: auto;
+  }
+  .nb-drawer--left { inset: 0 auto 0 0; border-width: 0 var(--nb-bw) 0 0; }
+  .nb-drawer[open] { animation: nb-from-right var(--nb-slow) ease-out; }
+  .nb-drawer--left[open] { animation-name: nb-from-left; }
+
+  /* ---------- Dropdown (<details class="nb-dropdown">) ---------- */
+  .nb-dropdown { position: relative; display: inline-block; margin: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
+  .nb-dropdown::details-content { block-size: auto; overflow: visible; transition: none; }
+  .nb-dropdown > summary { min-height: 2.75rem; background: var(--nb-surface); color: var(--nb-theme-ink); border: var(--nb-bw) solid var(--nb-theme-border); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
+  .nb-dropdown > summary::after { content: "▾"; font-size: 1rem; }
+  .nb-dropdown > summary:hover { background: var(--nb-primary); color: var(--nb-on-accent); }
+  .nb-dropdown > .nb-dropdown__panel {
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(100% + var(--nb-space-3));
+    z-index: 30;
+    min-width: max(100%, 12rem);
+    margin: 0;
+    padding: var(--nb-space-2);
+    list-style: none;
+    background: var(--nb-surface);
+    color: var(--nb-theme-ink);
+    border: var(--nb-bw) solid var(--nb-theme-border);
+    box-shadow: var(--nb-shadow-md) var(--nb-shadow-md) 0 var(--nb-shadow);
+    animation: nb-pop var(--nb-fast) ease-out;
+  }
+  .nb-dropdown__panel li { margin: 0; }
+  .nb-dropdown__panel :is(a, button) { display: block; width: 100%; min-height: 0; padding: .5rem .75rem; text-align: start; text-decoration: none; color: inherit; background: none; border: 0; box-shadow: none; translate: none; font: 700 .85rem var(--nb-font-mono); cursor: pointer; }
+  .nb-dropdown__panel :is(a, button):is(:hover, :focus-visible) { background: var(--nb-primary); color: var(--nb-on-accent); translate: none; box-shadow: none; }
+
+  /* ---------- Popover (<div popover class="nb-popover">) ---------- */
+  .nb-popover { width: min(22rem, calc(100vw - 2rem)); padding: var(--nb-space-5); }
+  .nb-popover:popover-open { animation: nb-pop var(--nb-slow) var(--nb-ease); }
+
+  /* ---------- Tooltip ---------- */
+  .nb-tooltip { position: relative; display: inline-block; }
+  .nb-tooltip > [role="tooltip"] {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    z-index: 40;
+    width: max-content;
+    max-width: 16rem;
+    padding: .35rem .6rem;
+    background: var(--nb-primary);
+    color: var(--nb-on-accent);
+    border: var(--nb-bw-thin) solid var(--nb-on-accent);
+    box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow);
+    font: 700 .8rem/1.4 var(--nb-font-mono);
+    text-transform: none;
+    translate: -50% 4px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--nb-fast), translate var(--nb-fast), visibility var(--nb-fast);
+  }
+  /* Invisible bridge so the pointer can move onto the tooltip. */
+  .nb-tooltip > [role="tooltip"]::after { content: ""; position: absolute; inset: 100% 0 -14px; }
+  .nb-tooltip:is(:hover, :focus-within) > [role="tooltip"] { opacity: 1; visibility: visible; translate: -50% 0; }
+  .nb-tooltip.is-dismissed > [role="tooltip"] { opacity: 0; visibility: hidden; }
+
+  /* ---------- Toasts ---------- */
+  .nb-toast-region { position: fixed; right: var(--nb-space-5); bottom: var(--nb-space-5); z-index: 60; display: flex; flex-direction: column; gap: var(--nb-space-4); width: min(22rem, calc(100vw - 3rem)); pointer-events: none; }
+  .nb-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--nb-space-4);
+    padding: var(--nb-space-3) var(--nb-space-4);
+    background: var(--nb-fill, var(--nb-surface));
+    color: var(--nb-ink);
+    border: var(--nb-bw) solid var(--nb-border);
+    box-shadow: var(--nb-shadow-md) var(--nb-shadow-md) 0 var(--nb-shadow);
+    font-weight: 700;
+    pointer-events: auto;
+    animation: nb-from-right var(--nb-slow) var(--nb-ease);
+  }
+  .nb-toast button { flex: none; }
+
+  @keyframes nb-pop { from { opacity: 0; scale: .94; } }
+  @keyframes nb-from-right { from { translate: 100% 0; opacity: 0; } }
+  @keyframes nb-from-left { from { translate: -100% 0; opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nb-modal[open], .nb-drawer[open], .nb-toast, .nb-popover:popover-open, .nb-dropdown__panel { animation: none; }
+  }
+}
