@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRUTAL - component gallery</title>
+  <link rel="stylesheet" href="brutal/assets/brutal.css">
+  <script src="brutal/assets/behaviors.js" defer></script>
+  <style>
+    /* Page layout only: no component is restyled here. */
+    main { padding-block: var(--nb-space-6); }
+    section { margin-bottom: var(--nb-space-7); }
+  </style>
+</head>
+<body>
+<main class="nb-container">
+  <div class="nb-cluster" style="justify-content: space-between">
+    <h1>Component gallery</h1>
+    <button type="button" class="nb-btn" data-nb-theme-toggle>Toggle theme</button>
+  </div>
+  <p><a href="index.html">← Example website</a></p>
+
+  <section class="nb-stack" aria-labelledby="h-tones">
+    <h2 id="h-tones">Tones, buttons and badges</h2>
+    <div class="nb-grid" style="--nb-min: 14rem">
+      <div class="nb-box"><h3>Surface</h3><p>Body text with a <a href="#h-tones">link</a> and <code>code</code>.</p><span class="nb-badge nb-badge--solid">Badge</span></div>
+      <div class="nb-box nb-tone-primary"><h3>Primary</h3><p>Body text with a <a href="#h-tones">link</a> and <code>code</code>.</p><span class="nb-badge nb-badge--solid">Badge</span></div>
+      <div class="nb-box nb-tone-secondary"><h3>Secondary</h3><p>Body text with a <a href="#h-tones">link</a> and <code>code</code>.</p><button class="nb-btn">Nested button</button></div>
+      <div class="nb-box nb-tone-accent"><h3>Accent</h3><p><small>Muted text stays readable.</small></p><label class="nb-field">Nested input <input type="text" placeholder="Placeholder"></label></div>
+    </div>
+    <div class="nb-cluster">
+      <button class="nb-btn">Default</button>
+      <button class="nb-btn nb-tone-primary">Primary</button>
+      <button class="nb-btn nb-tone-success">Success</button>
+      <button class="nb-btn nb-tone-danger">Danger</button>
+      <button class="nb-btn nb-btn--sm">Small</button>
+      <button class="nb-btn nb-btn--lg">Large</button>
+      <button class="nb-btn nb-btn--icon" aria-label="Add">+</button>
+      <button class="nb-btn" aria-busy="true">Saving</button>
+      <button class="nb-btn" disabled>Disabled</button>
+    </div>
+  </section>
+
+  <section class="nb-stack" aria-labelledby="h-feedback">
+    <h2 id="h-feedback">Feedback and data</h2>
+    <div class="nb-alert" role="note"><strong>Info</strong><p>A neutral informative alert.</p></div>
+    <div class="nb-alert nb-tone-danger" role="alert"><strong>Error</strong><p>The file could not be saved.</p></div>
+    <div class="nb-grid" style="--nb-min: 12rem">
+      <div class="nb-stat"><span class="nb-stat__value">1,284</span><span class="nb-stat__label">Orders</span></div>
+      <div class="nb-stat nb-tone-success"><span class="nb-stat__value">98%</span><span class="nb-stat__label">Uptime</span></div>
+      <div class="nb-box nb-stack" style="--nb-gap: var(--nb-space-3)"><span class="nb-skeleton"></span><span class="nb-skeleton" style="width:70%"></span><div class="nb-cluster"><span class="nb-avatar">AB</span><span class="nb-spinner" role="status" aria-label="Loading"></span></div></div>
+    </div>
+    <progress aria-label="Working"></progress>
+    <div class="nb-empty"><h3>Nothing here yet</h3><p>Create your first item to see it listed.</p><button type="button" class="nb-btn nb-tone-primary" onclick="nbToast('Item created', { tone: 'success' })">New item</button></div>
+  </section>
+
+  <section class="nb-stack" aria-labelledby="h-nav">
+    <h2 id="h-nav">Navigation and controls</h2>
+    <nav class="nb-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="#h-nav">Home</a></li><li><a href="#h-nav">Projects</a></li><li aria-current="page">Brutal</li></ol></nav>
+    <nav class="nb-nav" aria-label="Demo"><a href="#h-nav" aria-current="page">Overview</a><a href="#h-nav">Files</a><a href="#h-nav">Settings</a></nav>
+    <div class="nb-tabs">
+      <div role="tablist" aria-label="Demo tabs">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">General</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Advanced</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1">General settings.</div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>Advanced settings.</div>
+    </div>
+    <ul class="nb-pagination"><li><a class="nb-btn nb-btn--sm" href="#h-nav">1</a></li><li><a class="nb-btn nb-btn--sm" href="#h-nav" aria-current="page">2</a></li><li><a class="nb-btn nb-btn--sm" href="#h-nav">3</a></li></ul>
+    <div class="nb-cluster">
+      <label class="nb-check"><input type="checkbox" checked> Checkbox</label>
+      <label class="nb-check"><input type="radio" name="r" checked> Radio</label>
+      <label class="nb-check"><input type="checkbox" class="nb-switch" role="switch" checked> Switch</label>
+    </div>
+    <div class="nb-field"><label for="bad">Invalid field</label><input id="bad" type="email" value="nope" aria-invalid="true" aria-describedby="bad-e"><span class="nb-error" id="bad-e">Enter a valid email address.</span></div>
+  </section>
+
+  <section class="nb-stack" aria-labelledby="h-over">
+    <h2 id="h-over">Overlays</h2>
+    <div class="nb-cluster">
+      <button class="nb-btn" data-nb-open="modal">Modal</button>
+      <button class="nb-btn" data-nb-open="drawer">Drawer</button>
+      <button class="nb-btn" popovertarget="pop">Popover</button>
+      <button class="nb-btn" onclick="nbToast('Changes saved', { tone: 'success' })">Toast</button>
+      <details class="nb-dropdown"><summary>Actions</summary><ul class="nb-dropdown__panel"><li><button type="button">Rename</button></li><li><button type="button">Duplicate</button></li></ul></details>
+      <span class="nb-tooltip"><button class="nb-btn" aria-describedby="tip">Tooltip</button><span role="tooltip" id="tip">Helpful context</span></span>
+    </div>
+    <dialog id="modal" class="nb-modal" aria-labelledby="modal-t">
+      <div class="nb-modal__header"><h3 id="modal-t">Delete project?</h3><button class="nb-btn nb-btn--sm" data-nb-close aria-label="Close">✕</button></div>
+      <p>This action cannot be undone.</p>
+      <div class="nb-modal__actions"><button class="nb-btn" data-nb-close autofocus>Cancel</button><button class="nb-btn nb-tone-danger" data-nb-close>Delete</button></div>
+    </dialog>
+    <dialog id="drawer" class="nb-drawer" aria-labelledby="drawer-t"><div class="nb-modal__header"><h3 id="drawer-t">Filters</h3><button class="nb-btn nb-btn--sm" data-nb-close aria-label="Close">✕</button></div><label class="nb-check"><input type="checkbox"> Only mine</label></dialog>
+    <div id="pop" popover class="nb-popover"><h3>Popover</h3><p>Click outside or press Escape to close.</p></div>
+  </section>
+
+  <section class="nb-stack" aria-labelledby="h-pat">
+    <h2 id="h-pat">Specialised patterns</h2>
+    <div class="nb-window nb-terminal">
+      <div class="nb-window__bar"><span>bash - ~/project</span></div>
+      <div class="nb-window__body" tabindex="0"><span class="nb-terminal__prompt">$</span> npm test
+<span class="nb-terminal__muted">running 42 tests…</span>
+<span class="nb-terminal__warning">! 1 test skipped</span>
+<span class="nb-terminal__error">✗ 1 failed: theme.spec.js</span>
+<span class="nb-terminal__prompt">$</span> <span class="nb-terminal__cursor"></span></div>
+    </div>
+    <div class="nb-window nb-editor">
+      <div class="nb-window__bar"><span>Editor</span></div>
+      <div class="nb-editor__tabs"><button aria-selected="true">theme.js</button><button aria-selected="false">README.md</button></div>
+      <div class="nb-window__body"><ol class="nb-editor__code" tabindex="0"><li><span class="nb-tok-comment">// Pick the next theme</span></li><li><span class="nb-tok-keyword">const</span> THEMES <span class="nb-tok-operator">=</span> <span class="nb-tok-punctuation">[</span><span class="nb-tok-string">&quot;light&quot;</span><span class="nb-tok-punctuation">,</span> <span class="nb-tok-string">&quot;dark&quot;</span><span class="nb-tok-punctuation">];</span></li><li><span class="nb-tok-keyword">function</span> <span class="nb-tok-function">toggle</span><span class="nb-tok-punctuation">(</span><span class="nb-tok-parameter">theme</span><span class="nb-tok-punctuation">) {</span></li><li>  <span class="nb-tok-keyword">const</span> next <span class="nb-tok-operator">=</span> THEMES<span class="nb-tok-punctuation">.</span><span class="nb-tok-function">indexOf</span><span class="nb-tok-punctuation">(</span><span class="nb-tok-parameter">theme</span><span class="nb-tok-punctuation">)</span> <span class="nb-tok-operator">^</span> <span class="nb-tok-number">1</span><span class="nb-tok-punctuation">;</span></li><li class="is-active">  <span class="nb-tok-return">return</span> THEMES<span class="nb-tok-punctuation">[</span>next<span class="nb-tok-punctuation">];</span></li><li><span class="nb-tok-punctuation">}</span></li></ol></div>
+      <div class="nb-window__status"><span><span class="nb-editor__mode">NOR</span> theme.js</span><span>JavaScript · 5:3</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
