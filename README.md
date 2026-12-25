@@ -1,6 +1,17 @@
-# brutal
+<p align="center">
+  <img src="assets/brutal-icon.svg" alt="BRUTAL icon" width="160" height="160">
+</p>
 
-A generic, reusable neo-brutalist style kit: a CSS library for people and a skill for AI agents.
+<h1 align="center">brutal</h1>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-ffde00?style=flat-square&amp;labelColor=111111" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/dependencies-none-9cff3f?style=flat-square&amp;labelColor=111111" alt="No dependencies">
+  <img src="https://img.shields.io/badge/build-none-29d3ff?style=flat-square&amp;labelColor=111111" alt="No build step">
+  <img src="https://img.shields.io/badge/themes-light%20%2B%20dark-ff5c8a?style=flat-square&amp;labelColor=111111" alt="Light and dark themes">
+</p>
+
+<p align="center">A generic, reusable neo-brutalist style kit: a CSS library for people and a skill for AI agents.</p>
 
 - **Helps, does not impose.** Cascade layers: your CSS always wins. Frames on media, navigation styles and layout are opt-in.
 - **Light and dark**, with text colors that follow the fill they sit on.
