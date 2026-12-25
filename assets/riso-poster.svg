@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Yellow and magenta risograph poster">
+  <rect width="400" height="500" fill="#ffde00"/>
+  <rect x="18" y="18" width="364" height="464" fill="none" stroke="#111111" stroke-width="8"/>
+  <rect x="46" y="52" width="308" height="64" fill="#111111"/>
+  <text x="62" y="97" fill="#ffde00" font-family="Arial Black, sans-serif" font-size="40" font-weight="900">RISO 01</text>
+  <circle cx="200" cy="285" r="118" fill="#ff5c8a" stroke="#111111" stroke-width="8"/>
+  <rect x="118" y="203" width="164" height="164" fill="#29d3ff" stroke="#111111" stroke-width="8"/>
+  <path d="M118 367 L282 203" stroke="#111111" stroke-width="8"/>
+  <rect x="46" y="418" width="308" height="42" fill="#111111"/>
+  <text x="62" y="447" fill="#ffffff" font-family="monospace" font-size="19" font-weight="bold">BRUTAL PRESS · A3 · 2 INKS</text>
+</svg>

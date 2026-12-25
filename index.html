@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BRUTAL PRESS: independent risograph print shop and archive of zines. Thick paper, two inks and square corners.">
+  <title>BRUTAL PRESS — risograph print shop and zine archive</title>
+  <link rel="stylesheet" href="brutal.css">
+  <style>
+    .sticker { font-family: var(--font-mono); transform: rotate(-2deg); }
+  </style>
+  <script>
+    try {
+      var saved = localStorage.getItem('brutal-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#home" aria-label="BRUTAL PRESS, home">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="4" y="4" width="28" height="28" fill="none" stroke="#111" stroke-width="4"/>
+          <path d="M4 4 L32 32 M32 4 L4 32" stroke="#111" stroke-width="4"/>
+        </svg>
+        BRUTAL<span>PRESS</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#catalog" aria-current="page">Catalog</a>
+        <a href="#formats">Formats</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#quote">Quote</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <search role="search">
+        <form action="#catalog" method="get" class="field--inline">
+          <label for="header-search" class="label">Find</label>
+          <input id="header-search" type="search" name="q" placeholder="zine, A3, riso…" size="18">
+        </form>
+      </search>
+
+      <button type="button" id="theme-toggle" aria-pressed="false" title="Switch between light and dark theme">☀ Light theme</button>
+    </div>
+  </header>
+
+  <noscript>
+    JavaScript is only used for theme switching, quote estimates and the canvas sample. The catalog and quote form work without it.
+  </noscript>
+
+  <main id="content" class="container">
+    <section id="home" class="hero" aria-labelledby="main-title">
+      <div class="hero__copy">
+        <hgroup>
+          <span class="label">Independent print shop · Madrid · since <time datetime="2019-04-01">2019</time></span>
+          <h1 id="main-title">Thick ink.<br><mark>Square corners.</mark></h1>
+          <p>We print <ruby>RISO<rp>(</rp><rt>risograph</rt><rp>)</rp></ruby>, zines and posters on recycled stock from 120 to 300 g/m<sup>2</sup>. No soft edges, no gloss, no excuses.</p>
+        </hgroup>
+
+        <p>We make <strong>short runs</strong> for artists, collectives and independent publishers who want to feel the paper in their hands. Every piece takes <abbr title="Two passes, one per ink">2 inks</abbr> and a sheet-by-sheet manual check.</p>
+
+        <div class="hero__actions">
+          <a class="btn" href="#catalog">Browse the catalog ↓</a>
+          <a class="btn btn--ghost" href="#quote">Request a quote</a>
+        </div>
+
+        <p><small>Open Monday to Friday, <time datetime="2026-12-24T10:00">10:00</time>–<time datetime="2026-12-24T19:00">19:00</time>. <s>Closed for summer holidays in August</s> <ins>Workshop open in August too</ins>.</small></p>
+      </div>
+
+      <div class="hero__art">
+        <figure>
+          <picture>
+            <source media="(min-width: 900px)" srcset="assets/riso-poster.svg" type="image/svg+xml">
+            <img src="assets/zine-cover.svg" width="400" height="500" alt="Risograph poster with yellow, cyan and magenta blocks">
+          </picture>
+          <figcaption>FIG. 01 — <em>RISO 01</em> poster, 2 inks on off-white A3 stock</figcaption>
+        </figure>
+
+        <div class="box box--primary sticker">
+          <span class="label">Edition no. 07</span>
+          <dl>
+            <dt>Run</dt><dd><data value="150">150 copies</data></dd>
+            <dt>Turnaround</dt><dd>72 h</dd>
+            <dt>Paper</dt><dd>100 % recycled</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <hgroup>
+          <span class="label">01 / Archive</span>
+          <h2 id="catalog-title">This month's catalog</h2>
+        </hgroup>
+        <menu aria-label="Filter by format">
+          <li><a href="#catalog">All</a></li>
+          <li><a href="#catalog">Posters</a></li>
+          <li><a href="#catalog">Zines</a></li>
+          <li><a href="#catalog">Stamps</a></li>
+        </menu>
+      </div>
+
+      <div class="catalog">
+        <article class="box product" id="press" aria-labelledby="p1">
+          <figure>
+            <img src="assets/riso-poster.svg" width="400" height="500" alt="RISO 01 poster in yellow, cyan and magenta">
+            <figcaption>RISO 01 · A3 poster</figcaption>
+          </figure>
+          <div class="product__body">
+            <span class="label">Poster · 2 inks</span>
+            <h3 id="p1">RISO 01</h3>
+            <h4>Printed in the workshop, <time datetime="2026-11-02">November 2026</time></h4>
+            <p>A <dfn>two-pass print</dfn>: yellow first, then magenta over cyan. Registration is adjusted by hand, so every copy keeps a tiny offset of its own.</p>
+            <dl>
+              <dt>Size</dt><dd>A3 (297 × 420 mm)</dd>
+              <dt>Stock</dt><dd>Off-white 160 g/m<sup>2</sup></dd>
+              <dt>Run</dt><dd>100 <abbr title="units">units</abbr></dd>
+            </dl>
+            <p class="product__price"><del>32 €</del> <span class="now"><data value="24.00">24 €</data></span> <small>VAT incl.</small></p>
+            <a class="btn btn--accent" href="#quote">Order this format</a>
+          </div>
+        </article>
+
+        <article class="box product box--alt" aria-labelledby="p2">
+          <figure>
+            <img src="assets/zine-cover.svg" width="400" height="500" alt="Cover of the Paper &amp; Ink zine with a black grid and magenta center">
+            <figcaption>Paper &amp; Ink · no. 07</figcaption>
+          </figure>
+          <div class="product__body">
+            <span class="label">Zine · 48 pages</span>
+            <h3 id="p2">Paper &amp; Ink</h3>
+            <h5>Fifth edition, <time datetime="2026-10-15">October 2026</time></h5>
+            <h6>Hand-stapled · numbered run</h6>
+            <p>A collection of notes on home printing. Includes a <q>guide to useful mistakes</q> by <cite>Nuria Vega</cite> and a fold-out sheet of ink samples.</p>
+            <ul>
+              <li><b>48 pages</b> in black and white + 2-ink cover</li>
+              <li><i>Exposed metal staple</i>, no glue spine</li>
+              <li>Shipped in a padded envelope <u>without plastic</u></li>
+            </ul>
+            <p class="product__price"><data value="12.00">12 €</data> <small>+ shipping</small></p>
+            <a class="btn btn--lime" href="#quote">Order a copy</a>
+          </div>
+        </article>
+
+        <article class="box product box--cool" aria-labelledby="p3">
+          <figure>
+            <svg viewBox="0 0 400 300" role="img" aria-label="Rectangular stamp with the letters BP and thick borders">
+              <rect x="10" y="10" width="380" height="280" fill="#ffde00" stroke="#111" stroke-width="8"/>
+              <rect x="40" y="40" width="320" height="220" fill="none" stroke="#111" stroke-width="8"/>
+              <text x="200" y="195" text-anchor="middle" fill="#111" font-family="Arial Black, sans-serif" font-size="130" font-weight="900">BP</text>
+            </svg>
+            <figcaption>Workshop stamp · black ink</figcaption>
+          </figure>
+          <div class="product__body">
+            <span class="label">Stamp · beech wood</span>
+            <h3 id="p3">BRUTAL Stamp</h3>
+            <p>Mounted on a block of beech wood to mark envelopes, folders and copies of the workshop library. Water-based ink (H<sub>2</sub>O), dries in <abbr title="hours">h</abbr> 1.</p>
+            <ol>
+              <li>Fits a <var>size</var> of 60 × 40 mm</li>
+              <li>No handle: fits in any drawer</li>
+            </ol>
+            <p class="product__price"><data value="18.00">18 €</data></p>
+            <a class="btn btn--ghost" href="#quote">Check stock</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="formats" aria-labelledby="formats-title">
+      <div class="section-head">
+        <hgroup>
+          <span class="label">02 / Production</span>
+          <h2 id="formats-title">Formats and prices</h2>
+        </hgroup>
+        <p><small>All prices are for <strong>2 inks</strong>. See <a href="#faq">the FAQ</a> for artwork and bleed rules.</small></p>
+      </div>
+
+      <div class="split">
+        <div>
+          <table>
+            <caption>Risograph print rates, 2026</caption>
+            <colgroup>
+              <col span="1" style="width: 26%">
+              <col span="1" style="width: 16%">
+              <col span="1" style="width: 16%">
+              <col span="1" style="width: 42%">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Dimensions</th>
+                <th scope="col">100 copies</th>
+                <th scope="col">Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A5</th>
+                <td>148 × 210 mm</td>
+                <td>60 €</td>
+                <td rowspan="2">Zines, invitations, heavy cards</td>
+              </tr>
+              <tr>
+                <th scope="row">A4</th>
+                <td>210 × 297 mm</td>
+                <td>90 €</td>
+              </tr>
+              <tr>
+                <th scope="row">A3</th>
+                <td>297 × 420 mm</td>
+                <td>140 €</td>
+                <td>Posters and exhibition prints</td>
+              </tr>
+              <tr>
+                <th scope="row" colspan="2">A2 · 420 × 594 mm</th>
+                <td>210 €</td>
+                <td>Short runs in large format</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="2">Third ink</th>
+                <td>+ 25 %</td>
+                <td>Ask about drum availability</td>
+              </tr>
+            </tfoot>
+          </table>
+          <p><small><abbr title="Value Added Tax">VAT</abbr> excluded. Paper included up to 160 g/m<sup>2</sup>; heavier stocks are quoted separately. Up to 10<sup>3</sup> copies per run with no master surcharge.</small></p>
+        </div>
+
+        <aside class="box box--alt" aria-label="Workshop notes">
+          <h3>Before you send artwork</h3>
+          <blockquote>
+            <p>«A square corner is not an oversight: it is a decision you can see from across the street.»</p>
+            <footer>— <cite>Workshop manual</cite>, <time datetime="2026-01-10">Jan 2026</time></footer>
+          </blockquote>
+          <h4>Checklist</h4>
+          <ul>
+            <li>PDF in <code>CMYK</code>, <abbr title="Dots per inch">dpi</abbr> 300</li>
+            <li>3 mm bleed on every side</li>
+            <li>No <code>rgb()</code> and no blurred shadows</li>
+          </ul>
+          <hr>
+          <h5>Workshop contact</h5>
+          <address>
+            14 Chapa Street<br>
+            28012 Madrid, Spain<br>
+            <a href="mailto:hola@brutal.press">hola@brutal.press</a><br>
+            <a href="tel:+34910000000">+34 910 000 000</a>
+          </address>
+          <h6 class="label">Registered archive</h6>
+          <p><small>The historical archive is open to the public on the first Thursday of each month. See <a href="#workshop">the workshop map</a> for the loading-door entrance.</small></p>
+        </aside>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="workshop" aria-labelledby="workshop-title">
+      <div class="section-head">
+        <hgroup>
+          <span class="label">03 / The space</span>
+          <h2 id="workshop-title">Inside the workshop</h2>
+        </hgroup>
+        <p><small>Three minutes at the press, the plan of all five areas, and a sample of what comes out of the machine.</small></p>
+      </div>
+
+      <div class="media-grid">
+        <figure>
+          <video controls preload="metadata" poster="assets/workshop.svg" width="480" height="270">
+            <source src="assets/workshop.mp4" type="video/mp4">
+            <track kind="captions" src="assets/captions.vtt" srclang="en" label="English" default>
+            Your browser does not support HTML5 video.
+          </video>
+          <figcaption>VIDEO — Two ink passes on the RISO 2C press (captions <kbd>C</kbd>)</figcaption>
+        </figure>
+
+        <figure>
+          <audio controls preload="none">
+            <source src="assets/press.wav" type="audio/wav">
+            <track kind="captions" src="assets/captions.vtt" srclang="en" label="English" default>
+            Your browser does not support HTML5 audio.
+          </audio>
+          <figcaption>AUDIO — Drum rhythm at 180 Hz, recorded at the assembly table</figcaption>
+        </figure>
+
+        <figure>
+          <img src="assets/workshop.svg" width="600" height="320" usemap="#workshop-map" alt="Workshop floor plan with five numbered areas">
+          <map name="workshop-map">
+            <area shape="rect" coords="30,30,200,150" href="#press" alt="Area 01: risograph press">
+            <area shape="rect" coords="220,30,390,150" href="#formats" alt="Area 02: drying rack">
+            <area shape="rect" coords="410,30,570,150" href="#catalog" alt="Area 03: cutter">
+            <area shape="rect" coords="30,170,380,290" href="#quote" alt="Area 04: assembly table">
+            <area shape="rect" coords="400,170,570,290" href="#faq" alt="Area 05: counter">
+          </map>
+          <figcaption>MAP — Click an area of the plan to jump to that section</figcaption>
+        </figure>
+
+        <figure>
+          <canvas id="sample" width="480" height="270" role="img" aria-label="Generated sample of square halftone dots in yellow and magenta"></canvas>
+          <figcaption>CANVAS — Halftone sample drawn in the browser, no rounded corners</figcaption>
+        </figure>
+
+        <figure>
+          <iframe src="assets/workshop.svg" title="Workshop floor plan in a separate frame"></iframe>
+          <figcaption>IFRAME — Floor plan embedded for printing or side-by-side viewing</figcaption>
+        </figure>
+
+        <figure>
+          <object data="assets/riso-poster.svg" type="image/svg+xml" width="400" height="300">
+            <img src="assets/riso-poster.svg" width="400" height="300" alt="Alternative view of the RISO 01 poster">
+          </object>
+          <figcaption>OBJECT — Vector file of the RISO 01 poster</figcaption>
+        </figure>
+
+        <figure>
+          <embed src="assets/zine-cover.svg" type="image/svg+xml" width="400" height="300" aria-label="Cover of the Paper &amp; Ink zine">
+          <figcaption>EMBED — Cover of zine no. 07</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr>
+
+    <section id="quote" aria-labelledby="quote-title">
+      <div class="section-head">
+        <hgroup>
+          <span class="label">04 / Commissions</span>
+          <h2 id="quote-title">Request a quote</h2>
+        </hgroup>
+        <p><small>Reply within 24 working hours. <samp>Status: workshop open · queue 3 days</samp></small></p>
+      </div>
+
+      <form id="quote-form" method="post" action="#quote">
+        <input type="hidden" name="source" value="web">
+        <fieldset>
+          <legend>01 · Your details</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Name or collective *</label>
+              <input id="name" name="name" type="text" placeholder="e.g. Chapa Collective" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" placeholder="name@domain.com" required>
+            </div>
+            <div class="field">
+              <label for="password">Client archive password</label>
+              <input id="password" name="password" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="reference">Look up a catalog reference</label>
+              <input id="reference" name="reference" type="search" list="references" placeholder="RISO 01, Paper &amp; Ink…">
+              <datalist id="references">
+                <option value="RISO 01 — A3 poster"></option>
+                <option value="Paper &amp; Ink — zine no. 07"></option>
+                <option value="BRUTAL Stamp — 60 × 40 mm"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="due-date">Preferred delivery date</label>
+              <input id="due-date" name="due-date" type="date">
+            </div>
+            <div class="field">
+              <label for="ink">Main ink color</label>
+              <input id="ink" name="ink" type="color" value="#ff5c8a">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>02 · The piece</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="copies">Copies *</label>
+              <input id="copies" name="copies" type="number" min="20" max="1000" step="10" value="100" required>
+            </div>
+            <div class="field">
+              <label for="size">Common paper size</label>
+              <input id="size" name="size" type="text" list="sizes" placeholder="A3">
+              <datalist id="sizes">
+                <option value="A5"></option>
+                <option value="A4"></option>
+                <option value="A3"></option>
+                <option value="A2"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="paper">Paper stock</label>
+              <select id="paper" name="paper">
+                <optgroup label="Recycled">
+                  <option value="uncoated160" selected>Off-white uncoated 160 g/m²</option>
+                  <option value="kraft180">Kraft 180 g/m²</option>
+                </optgroup>
+                <optgroup label="Coated and specialty">
+                  <option value="matte250">Matte coated 250 g/m²</option>
+                  <option value="black300">Black card 300 g/m²</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="urgency">Turnaround: <output id="urgency-value" for="urgency">standard</output></label>
+            <input id="urgency" name="urgency" type="range" min="1" max="3" step="1" value="2">
+          </div>
+
+          <div class="field-row">
+            <div class="field field--check">
+              <input id="stapling" name="stapling" type="checkbox" checked>
+              <label for="stapling">Hand stapling</label>
+            </div>
+            <div class="field field--check">
+              <input id="proof" name="proof" type="checkbox">
+              <label for="proof">Send me a color proof first</label>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Delivery method</legend>
+            <div class="field field--inline">
+              <input id="pickup" name="delivery" type="radio" value="pickup" checked>
+              <label for="pickup">Collect at the workshop</label>
+            </div>
+            <div class="field field--inline">
+              <input id="shipping" name="delivery" type="radio" value="shipping">
+              <label for="shipping">Ship by post</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="artwork">Upload final artwork (PDF, up to 20 MB)</label>
+            <input id="artwork" name="artwork" type="file" accept=".pdf,application/pdf">
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes for the assembly table</label>
+            <textarea id="notes" name="notes" placeholder="Inks, registration, finishing, deadline…"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>03 · Summary</legend>
+          <div class="field">
+            <label for="progress">Form completion</label>
+            <progress id="progress" value="60" max="100">60 %</progress>
+          </div>
+          <div class="field">
+            <label for="load">Press occupancy this week</label>
+            <meter id="load" min="0" max="100" low="40" high="80" optimum="30" value="68">68 %</meter>
+          </div>
+          <p>Indicative estimate: <output id="estimate" for="copies paper urgency">140 €</output> <small>(<abbr title="Value Added Tax">VAT</abbr> and shipping excluded)</small></p>
+          <p>
+            <button type="submit">Send request</button>
+            <button type="reset" class="btn btn--ghost">Clear</button>
+            <button type="button" id="open-dialog" class="btn btn--lime">View terms</button>
+          </p>
+        </fieldset>
+      </form>
+
+      <dialog id="terms" aria-labelledby="dialog-title">
+        <div class="dialog__body">
+          <hgroup>
+            <span class="label">Workshop terms</span>
+            <h2 id="dialog-title">Before you confirm</h2>
+          </hgroup>
+          <p>Printing starts once we receive the <code>PDF/X-4</code> and confirmation by email. Payment is 50 % on acceptance and 50 % on delivery.</p>
+          <p><small>If you are unsure about bleed, see <a href="#faq">question 2</a>.</small></p>
+          <button type="button" id="close-dialog" class="btn btn--accent">Got it</button>
+        </div>
+      </dialog>
+    </section>
+
+    <hr>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <hgroup>
+          <span class="label">05 / Help</span>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </hgroup>
+      </div>
+
+      <details open>
+        <summary>1 · Which files do you accept?</summary>
+        <p>A single <code>PDF/X-4</code> at <abbr title="Dots per inch">dpi</abbr> 300, in <code>CMYK</code>, with embedded fonts. Flatten any <var>transparency</var> before exporting.</p>
+        <pre><code>pdftoppm -r 300 -png final_art.pdf proof   # quick check</code></pre>
+        <p>Expected terminal output: <samp>pg 1 → 2480 × 3508 px · CMYK</samp>. Useful shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> to save a working copy.</p>
+        <p>For client names mixing scripts, we isolate the fragment with <code>&lt;bdi&gt;</code> (<bdi>edition سارة 2026</bdi>) or force the direction with <code>&lt;bdo dir="rtl"&gt;</code> (<bdo dir="rtl">שלום</bdo>).</p>
+      </details>
+
+      <details>
+        <summary>2 · What is bleed and how much do you need?</summary>
+        <p><dfn>Bleed</dfn> is artwork extending past the trim line. We need <strong>3 mm on every side</strong>; background colors used to stop at the margin, <s>trimmed by hand</s> <ins>now printed to the edge and cut on the guillotine</ins>.</p>
+        <p><u>No crop marks</u> needed: the workshop generates them.</p>
+      </details>
+
+      <details>
+        <summary>3 · How long does a run take to dry?</summary>
+        <p>Soy-based ink takes 2 to 4 hours to set fully. That is why pickup is scheduled for the next day, except for 24-hour rush jobs. If you need the full archive for an exhibition, write to <a href="mailto:hola@brutal.press">hola@brutal.press</a>.</p>
+      </details>
+
+      <template id="notice-template">
+        <p class="label">Workshop notice</p>
+        <p>This block can be cloned with JavaScript when an extra notice is needed.</p>
+      </template>
+      <slot name="notices"></slot>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <hgroup>
+          <span class="label">BRUTAL PRESS</span>
+          <h2>Print shop without curves</h2>
+        </hgroup>
+        <p>Risograph, zines and heavy paper in Madrid since <time datetime="2019-04-01">2019</time>. Every piece is checked by hand, sheet by sheet.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <nav aria-label="Footer navigation">
+          <a href="#catalog">Catalog</a>
+          <a href="#formats">Formats</a>
+          <a href="#workshop">Workshop</a>
+          <a href="#quote">Quote</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+      <div>
+        <h3>Find us</h3>
+        <address>
+          14 Chapa Street<br>
+          28012 Madrid, Spain<br>
+          <a href="mailto:hola@brutal.press">hola@brutal.press</a>
+        </address>
+      </div>
+      <div>
+        <h3>Archive</h3>
+        <menu aria-label="Archive downloads">
+          <li><a href="assets/riso-poster.svg">RISO 01 poster</a></li>
+          <li><a href="assets/zine-cover.svg">Zine no. 07 cover</a></li>
+          <li><a href="assets/captions.vtt">Captions</a></li>
+        </menu>
+      </div>
+    </div>
+    <div class="container">
+      <hr>
+      <p><small>© <time datetime="2026">2026</time> BRUTAL PRESS · Built with <code>brutal.css</code> · No rounded corners, <wbr>not even in browser controls.</small></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeButton = document.getElementById('theme-toggle');
+
+      function paintTheme() {
+        var dark = root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+        themeButton.textContent = dark ? '☾ Dark theme' : '☀ Light theme';
+        themeButton.setAttribute('aria-pressed', String(dark));
+      }
+      paintTheme();
+      themeButton.addEventListener('click', function () {
+        var dark = themeButton.getAttribute('aria-pressed') === 'true';
+        root.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('brutal-theme', root.dataset.theme); } catch (e) {}
+        paintTheme();
+      });
+
+      var dialog = document.getElementById('terms');
+      document.getElementById('open-dialog').addEventListener('click', function () { dialog.showModal(); });
+      document.getElementById('close-dialog').addEventListener('click', function () { dialog.close(); });
+
+      var urgency = document.getElementById('urgency');
+      var urgencyValue = document.getElementById('urgency-value');
+      var copies = document.getElementById('copies');
+      var paper = document.getElementById('paper');
+      var estimate = document.getElementById('estimate');
+      var surcharge = { '1': 'express (+30 %)', '2': 'standard', '3': 'no rush' };
+
+      function calculate() {
+        var base = Number(copies.value) * 1.4 + (paper.value === 'black300' ? 30 : 0);
+        if (urgency.value === '1') base *= 1.3;
+        urgencyValue.textContent = surcharge[urgency.value];
+        estimate.textContent = Math.round(base) + ' €';
+      }
+      [urgency, copies, paper].forEach(function (el) { el.addEventListener('input', calculate); });
+      document.getElementById('quote-form').addEventListener('reset', function () { setTimeout(calculate, 0); });
+      calculate();
+
+      var canvas = document.getElementById('sample');
+      if (canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var dark = getComputedStyle(root).colorScheme === 'dark';
+        ctx.fillStyle = dark ? '#141414' : '#f3efe4';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        for (var y = 16; y < canvas.height - 16; y += 28) {
+          for (var x = 16; x < canvas.width - 16; x += 28) {
+            var size = 6 + ((x + y) % 14);
+            ctx.fillStyle = (x + y) % 56 === 0 ? '#ff5c8a' : '#ffde00';
+            ctx.fillRect(x, y, size, size);
+            ctx.strokeStyle = dark ? '#f5f1e6' : '#111111';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, size, size);
+          }
+        }
+        ctx.strokeStyle = dark ? '#f5f1e6' : '#111111';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+      }
+    })();
+  </script>
+</body>
+</html>

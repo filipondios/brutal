@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="Workshop floor plan: press, drying rack, cutter, assembly table and counter">
+  <rect width="600" height="320" fill="#f3efe4"/>
+  <rect x="8" y="8" width="584" height="304" fill="none" stroke="#111111" stroke-width="6"/>
+  <rect x="30" y="30" width="170" height="120" fill="#ffde00" stroke="#111111" stroke-width="4"/>
+  <rect x="220" y="30" width="170" height="120" fill="#29d3ff" stroke="#111111" stroke-width="4"/>
+  <rect x="410" y="30" width="160" height="120" fill="#ff5c8a" stroke="#111111" stroke-width="4"/>
+  <rect x="30" y="170" width="350" height="120" fill="#9cff3f" stroke="#111111" stroke-width="4"/>
+  <rect x="400" y="170" width="170" height="120" fill="#ffffff" stroke="#111111" stroke-width="4"/>
+  <g font-family="monospace" font-size="16" font-weight="bold" fill="#111111">
+    <text x="48" y="70">01 PRESS</text><text x="48" y="94">RISO 2C</text>
+    <text x="238" y="70">02 DRYING</text>
+    <text x="428" y="70">03 CUTTER</text>
+    <text x="48" y="212">04 ASSEMBLY TABLE</text>
+    <text x="418" y="212">05 COUNTER</text>
+  </g>
+</svg>
