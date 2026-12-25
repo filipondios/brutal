@@ -1,10 +1,30 @@
-/*! BRUTAL components - opt-in classes. Nothing here styles an element
- * unless you add an nb-* class (or ARIA role inside an nb-* component).
+/*! BRUTAL components - opt-in classes.
+ *
+ * Unlike base.css, nothing in this file touches a bare HTML tag: a class
+ * (or an ARIA role inside an .nb-* component, such as [role="tab"]) must be
+ * present for these rules to apply. That makes the module safe to add to an
+ * existing project without changing its unclassed markup.
+ *
+ * HOW THE FILE IS ORGANISED, IN READING ORDER
+ *   1. Neutral color reset - start components from theme colors.
+ *   2. Layout primitives - .nb-container, .nb-stack, .nb-cluster, .nb-grid.
+ *   3. Containers - .nb-box, .nb-card, .nb-frame.
+ *   4. Controls and labels - .nb-btn, .nb-badge, .nb-alert.
+ *   5. Form helpers, navigation, data display, loading.
+ *   6. Tones - .nb-tone-* applied last so they repaint any component above.
+ *   7. Motion and accessibility overrides.
+ *
+ * CUSTOMISING WITH --nb-gap / --nb-min / --nb-fill
+ *   Layout primitives read --nb-gap and --nb-min so you can tune spacing or
+ *   column width inline without writing a new grid rule. Components read
+ *   --nb-fill for their background; a tone sets it, or you can set it yourself.
  */
 @layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
 
 @layer nb.components {
-  /* Neutral surfaces reset contextual colors (see "tones" below). */
+  /* Neutral surfaces reset the contextual colors to theme defaults, so a
+     component nested inside a tone (e.g. a badge inside a yellow card) does
+     not accidentally inherit near-black text for its own neutral background. */
   :where(.nb-box, .nb-card, .nb-alert, .nb-btn, .nb-badge, .nb-menu, .nb-empty, .nb-stat) {
     --nb-ink: var(--nb-theme-ink);
     --nb-ink-muted: var(--nb-theme-ink-muted);
@@ -13,14 +33,24 @@
     --nb-link: var(--nb-theme-link);
   }
 
-  /* ---------- Layout primitives ---------- */
+  /* ---------- Layout primitives ----------
+     These only arrange children; they add no border or background.
+     .nb-stack = vertical rhythm, .nb-cluster = wrapping toolbar/row,
+     .nb-grid = responsive columns that wrap on their own without media queries.
+     min(var(--nb-min, 16rem), 100%) prevents overflow on narrow screens.
+     The last rule clears vertical margins on children so gaps come only from
+     flex/grid `gap`, never from the element styles in base.css. */
   .nb-container { width: min(75rem, 100% - 2rem); margin-inline: auto; }
   .nb-stack { display: flex; flex-direction: column; gap: var(--nb-gap, var(--nb-space-5)); }
   .nb-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-gap, var(--nb-space-4)); }
   .nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--nb-min, 16rem), 100%), 1fr)); gap: var(--nb-gap, var(--nb-space-5)); }
   :where(.nb-stack, .nb-cluster, .nb-grid) > * { margin-block: 0; }
 
-  /* ---------- Containers ---------- */
+  /* ---------- Containers ----------
+     .nb-box is a plain bordered panel; .nb-card adds a vertical flex layout
+     so __footer with margin-top:auto pins a button to the bottom of every card
+     in a row regardless of how much text each card has. .nb-frame is the
+     opt-in border+shadow for media that base.css intentionally left bare. */
   .nb-box, .nb-card {
     background: var(--nb-fill, var(--nb-surface));
     color: var(--nb-ink);
@@ -37,7 +67,12 @@
   :is(a, button).nb-card:hover { translate: -3px -3px; box-shadow: var(--nb-shadow-lg) var(--nb-shadow-lg) 0 var(--nb-shadow); }
   .nb-frame { border: var(--nb-bw) solid var(--nb-border); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
 
-  /* ---------- Buttons ---------- */
+  /* ---------- Buttons ----------
+     Works on <button>, <a> and <input type="button"> alike. :visited resets
+     the link color so a visited <a class="nb-btn"> looks identical to a button.
+     Hover lifts with a larger shadow; :active and [aria-pressed="true"] sink
+     into the shadow, giving toggle buttons a physical "pressed" state.
+     [aria-busy="true"] prepends a stepped square spinner with no extra markup. */
   .nb-btn {
     display: inline-flex;
     align-items: center;
@@ -65,7 +100,10 @@
   .nb-btn--icon { width: 2.75rem; padding: 0; }
   .nb-btn[aria-busy="true"]::before { content: ""; width: .8em; height: .8em; background: currentColor; animation: nb-spin 1s steps(8) infinite; }
 
-  /* ---------- Small labels ---------- */
+  /* ---------- Small labels ----------
+     A mono uppercase tag for metadata and section numbers. --solid flips it
+     to an inverted dark tag (using the contextual --nb-ink / --nb-ink-inverse
+     pair, so it stays legible inside a tone too). */
   .nb-badge {
     display: inline-block;
     justify-self: start;
@@ -80,7 +118,9 @@
   }
   .nb-badge--solid { background: var(--nb-ink); color: var(--nb-ink-inverse); border-color: var(--nb-ink); }
 
-  /* ---------- Alerts ---------- */
+  /* ---------- Alerts ----------
+     A bordered callout defaulting to the info surface; combine with a tone
+     (.nb-tone-warning, .nb-tone-danger, ...) for other severities. */
   .nb-alert {
     display: flex;
     gap: var(--nb-space-4);
@@ -93,7 +133,12 @@
   }
   .nb-alert > * { margin-block: 0; }
 
-  /* ---------- Forms ---------- */
+  /* ---------- Forms ----------
+     Small wrappers on top of base.css controls: .nb-field stacks label +
+     control + hint, .nb-check puts a checkbox/radio beside its label, and
+     .nb-switch turns a checkbox into a square sliding toggle. The switch
+     keeps native checkbox semantics (and keyboard/focus behavior) because it
+     is still an <input type="checkbox"> with appearance: none. */
   .nb-field { display: flex; flex-direction: column; gap: var(--nb-space-2); min-width: 0; }
   .nb-field > label { font: 800 .8rem var(--nb-font-mono); text-transform: uppercase; }
   .nb-field > :is(input:not([type="checkbox"], [type="radio"], [type="color"]), select, textarea) { width: 100%; }
@@ -116,7 +161,11 @@
   .nb-switch:checked { background: var(--nb-success); }
   .nb-switch:checked::before { translate: 1.5rem; background: var(--nb-on-accent); }
 
-  /* ---------- Navigation ---------- */
+  /* ---------- Navigation ----------
+     .nb-nav works with a flat set of <a> children or with <ul><li><a>:
+     `ul { display: contents }` removes the list box so the flex gap owns the
+     spacing. [aria-current] marks the active page, and .nb-skip-link stays
+     off-screen until keyboard focus brings it into view. */
   .nb-header { position: sticky; top: 0; z-index: 20; background: var(--nb-surface); border-bottom: var(--nb-bw) solid var(--nb-border); }
   .nb-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nb-space-3); }
   .nb-nav ul { display: contents; }
@@ -134,6 +183,9 @@
   .nb-nav a:hover { background: var(--nb-primary); color: var(--nb-on-accent); translate: -2px -2px; box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
   .nb-nav a[aria-current] { background: var(--nb-ink); color: var(--nb-ink-inverse); border-color: var(--nb-ink); }
 
+  /* ARIA tabs: the selected tab joins the panel seamlessly (no bottom border,
+     extra bottom padding, and an inset top marker) while unselected tabs sit
+     slightly lower, like physical file-folder tabs. */
   .nb-tabs [role="tablist"] { display: flex; flex-wrap: wrap; gap: var(--nb-space-2); padding-inline: var(--nb-space-3); }
   .nb-tabs [role="tab"] { box-shadow: none; translate: none; border-bottom: 0; background: var(--nb-surface); color: var(--nb-theme-ink); }
   .nb-tabs [role="tab"][aria-selected="true"] { background: var(--nb-primary); color: var(--nb-on-accent); border-color: var(--nb-theme-border); padding-bottom: .9rem; margin-bottom: 0; }
@@ -154,7 +206,11 @@
   .nb-skip-link { position: absolute; left: var(--nb-space-4); top: -10rem; z-index: 100; }
   .nb-skip-link:focus { top: var(--nb-space-4); }
 
-  /* ---------- Data display ---------- */
+  /* ---------- Data display ----------
+     .nb-table-wrap gives a wide table horizontal scrolling plus padding on
+     the right and bottom so its hard shadow is not clipped by overflow-x:auto.
+     .nb-stat shows a big display value over a mono label; .nb-avatar is a
+     square initials/image chip; .nb-empty is a dashed placeholder state. */
   .nb-table-wrap { overflow-x: auto; padding: 0 var(--nb-shadow-md) var(--nb-shadow-md) 0; }
   .nb-stat { display: flex; flex-direction: column; padding: var(--nb-space-4); background: var(--nb-fill, var(--nb-surface)); color: var(--nb-ink); border: var(--nb-bw) solid var(--nb-border); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
   .nb-stat__value { font: 900 2.25rem/1.1 var(--nb-font-display); }
@@ -163,19 +219,30 @@
   .nb-empty { display: grid; justify-items: center; gap: var(--nb-space-4); padding: var(--nb-space-7) var(--nb-space-5); text-align: center; color: var(--nb-ink); border: var(--nb-bw) dashed var(--nb-border); }
   .nb-empty > * { margin: 0; }
 
-  /* ---------- Meter: <div class="nb-meter" role="meter" style="--nb-value: 68%"> ---------- */
+  /* ---------- Meter ----------
+     Pixel-identical alternative to native <meter>, built from one div and a
+     ::before bar. Pass the fill through --nb-value (e.g. style="--nb-value: 68%")
+     and add role="meter" plus aria-valuenow/min/max for screen readers.
+     --nb-meter-color (or --warning / --danger modifiers) sets the fill. */
   .nb-meter { height: 1.75rem; background: var(--nb-surface); border: var(--nb-bw) solid var(--nb-theme-border); border-radius: var(--nb-radius); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); overflow: hidden; }
   .nb-meter::before { content: ""; display: block; width: var(--nb-value, 0%); height: 100%; background: var(--nb-meter-color, var(--nb-success)); border-inline-end: var(--nb-bw) solid var(--nb-on-accent); transition: width var(--nb-slow); }
   .nb-meter--warning { --nb-meter-color: var(--nb-warning); }
   .nb-meter--danger { --nb-meter-color: var(--nb-danger); }
 
-  /* ---------- Loading ---------- */
+  /* ---------- Loading ----------
+     Stepped keyframe animation (8 steps) instead of a smooth spin, so the
+     motion matches the stamped, hard-edged look. .nb-skeleton is a moving
+     diagonal stripe pattern; both stop under prefers-reduced-motion below. */
   .nb-spinner { display: inline-block; width: 2rem; height: 2rem; background: var(--nb-primary); border: var(--nb-bw) solid var(--nb-theme-border); animation: nb-spin 1s steps(8) infinite; }
   .nb-skeleton { display: block; min-height: 1rem; background: repeating-linear-gradient(-45deg, var(--nb-surface) 0 12px, var(--nb-surface-alt) 12px 24px); background-size: 200% 100%; border: var(--nb-bw-thin) solid var(--nb-theme-border); animation: nb-skeleton 1.2s linear infinite; }
 
-  /* ---------- Tones: add to any box, card, button, badge, alert, stat ----------
-     A tone paints the fill AND re-points text, link and border colors,
-     so everything inside stays readable in both themes. */
+  /* ---------- Tones ----------
+     Add .nb-tone-primary / -secondary / -accent / -success / -warning /
+     -danger to any box, card, button, badge, alert or stat. Because this
+     block comes AFTER the component rules, it wins on equal layer priority
+     and repaints the fill together with the contextual text/link/border
+     variables. That is why one class produces readable contrast on a bright
+     fill in both light and dark themes - no separate dark variants needed. */
   :is(.nb-tone-primary, .nb-tone-secondary, .nb-tone-accent, .nb-tone-success, .nb-tone-warning, .nb-tone-danger) {
     --nb-ink: var(--nb-on-accent);
     --nb-ink-muted: #2b2b2b;
@@ -193,7 +260,12 @@
   .nb-tone-warning { --nb-fill: var(--nb-warning); }
   .nb-tone-danger { --nb-fill: var(--nb-danger); }
 
-  /* ---------- Motion ---------- */
+  /* ---------- Motion and accessibility ----------
+     .nb-enter is a short rise-in for newly added content; nb-spin and
+     nb-skeleton drive the loading states above. Reduced motion disables all
+     looping/entry animations; tokens.css also zeroes --nb-fast/--nb-slow so
+     transitions stop. forced-colors (Windows High Contrast) replaces custom
+     fills with system colors CanvasText and Highlight. */
   .nb-enter { animation: nb-enter var(--nb-slow) var(--nb-ease) backwards; }
   @keyframes nb-enter { from { opacity: 0; translate: 0 1rem; } }
   @keyframes nb-spin { to { rotate: 1turn; } }

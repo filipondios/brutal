@@ -1,13 +1,39 @@
-/*! BRUTAL - a generic neo-brutalist stylesheet.
+/*! BRUTAL - a generic neo-brutalist stylesheet (all-in-one entry point).
  *
- * Everything lives in cascade layers, so any unlayered CSS in your project
- * wins over this library without !important.
+ * READING ORDER
+ *   1. tokens.css    - variables, themes, borders, shadows, spacing, fonts. Required by everything.
+ *   2. base.css      - styles for bare HTML tags (h1, p, input, table...). Optional.
+ *   3. components.css - opt-in classes (.nb-btn, .nb-card, .nb-tone-*, ...). Optional.
+ *   4. overlays.css  - modal, drawer, dropdown, popover, tooltip, toast. Optional.
+ *   5. patterns.css  - window, terminal, code editor, chat. Optional.
  *
- * Use this file for everything, or link only the modules you need
- * (tokens.css is required by all of them).
+ * Every module declares this same layer order at its top. That declaration fixes
+ * the priority between modules regardless of the order in which you link them:
+ * tokens lose to base, base loses to components, components lose to overlays,
+ * overlays lose to patterns. More importantly, ALL of them sit inside named
+ * layers, which have lower cascade priority than your ordinary unlayered CSS.
+ * Result: one `.my-button { ... }` in your project overrides the library
+ * without needing `!important` or fighting specificity.
+ *
+ * USE ALL OR ONLY WHAT YOU NEED
+ *   Link this file as a shortcut, or link individual modules. In that case
+ *   tokens.css must come first because the other files read its variables.
+ *   @import creates one HTTP request per file; for production, concatenate the
+ *   files in the order above (tokens first) into a single stylesheet.
+ *
+ * INTERACTIVITY
+ *   CSS handles the look; behaviors.js (optional, load with `defer`) handles
+ *   the few things HTML cannot do alone: theme toggle, closing overlays,
+ *   dropdowns outside clicks, and dismissible tooltips.
+ *
+ * THEME
+ *   Follows the OS by default via `light-dark()`. Put data-theme="light" or
+ *   data-theme="dark" on <html> (or any subtree) to force one. See
+ *   references/theming.md for brand-specific overrides.
  */
 @layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
 
+/* Import order matches the layer order above; tokens must always be first. */
 @import url("tokens.css");
 @import url("base.css");
 @import url("components.css");

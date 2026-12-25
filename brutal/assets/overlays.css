@@ -1,10 +1,29 @@
 /*! BRUTAL overlays - modal, drawer, dropdown, popover, tooltip, toast.
- * behaviors.js adds the few things HTML cannot do by itself.
+ *
+ * These all sit in nb.overlays, after nb.base and nb.components, so overlay
+ * rules can safely undo default component behavior (for example, removing
+ * button shadows inside a dropdown panel) without !important.
+ *
+ * Each overlay builds on a platform primitive rather than a JS-only <div>:
+ *   modal / drawer -> <dialog class="nb-modal|nb-drawer"> (top layer + Esc)
+ *   dropdown       -> <details class="nb-dropdown"> (open/close for free)
+ *   popover        -> <div popover class="nb-popover"> (top layer + light dismiss)
+ *   tooltip        -> .nb-tooltip > [role="tooltip"] (CSS hover/focus)
+ *   toast          -> .nb-toast inside .nb-toast-region
+ *
+ * behaviors.js adds only what HTML cannot do alone: open/close triggers,
+ * closing on outside click or Escape for non-native widgets, and tooltip
+ * dismissal. Animations use nb-pop / nb-from-right / nb-from-left below and
+ * are switched off under prefers-reduced-motion.
  */
 @layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
 
 @layer nb.overlays {
-  /* ---------- Modal (<dialog class="nb-modal">) ---------- */
+  /* ---------- Modal (<dialog class="nb-modal">) ----------
+     Shared surface reset gives modal, drawer and popover the same neutral
+     contextual colors as components, even when opened from a tone class.
+     The backdrop is a solid translucent ink block (no blur) and the modal
+     carries the largest hard shadow (--nb-shadow-lg). */
   .nb-modal, .nb-drawer, .nb-popover {
     --nb-ink: var(--nb-theme-ink);
     --nb-ink-muted: var(--nb-theme-ink-muted);
@@ -22,7 +41,11 @@
   .nb-modal__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nb-space-4); margin-top: var(--nb-space-5); }
   .nb-modal[open] { animation: nb-pop var(--nb-slow) var(--nb-ease); }
 
-  /* ---------- Drawer (<dialog class="nb-drawer">) ---------- */
+  /* ---------- Drawer (<dialog class="nb-drawer">) ----------
+     A <dialog> pinned to the right edge at full viewport height. Because the
+     edge is flush, only the inner edge has a border and the outer shadow is
+     removed; --left mirrors it. inset + 100dvh keep it correct on mobile
+     browsers with dynamic address bars. */
   .nb-drawer {
     position: fixed;
     inset: 0 0 0 auto;
@@ -39,7 +62,12 @@
   .nb-drawer[open] { animation: nb-from-right var(--nb-slow) ease-out; }
   .nb-drawer--left[open] { animation-name: nb-from-left; }
 
-  /* ---------- Dropdown (<details class="nb-dropdown">) ---------- */
+  /* ---------- Dropdown (<details class="nb-dropdown">) ----------
+     <details> gives us open/close semantics without JS. ::details-content is
+     reset here (base.css normally clips and animates it) so the panel can
+     escape the <details> box with position:absolute and visible overflow.
+     Inside the panel, links and buttons lose their button chrome and act as
+     full-width rows that highlight on hover/focus. */
   .nb-dropdown { position: relative; display: inline-block; margin: 0; background: none; border: 0; box-shadow: none; overflow: visible; }
   .nb-dropdown::details-content { block-size: auto; overflow: visible; transition: none; }
   .nb-dropdown > summary { min-height: 2.75rem; background: var(--nb-surface); color: var(--nb-theme-ink); border: var(--nb-bw) solid var(--nb-theme-border); box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
@@ -64,11 +92,19 @@
   .nb-dropdown__panel :is(a, button) { display: block; width: 100%; min-height: 0; padding: .5rem .75rem; text-align: start; text-decoration: none; color: inherit; background: none; border: 0; box-shadow: none; translate: none; font: 700 .85rem var(--nb-font-mono); cursor: pointer; }
   .nb-dropdown__panel :is(a, button):is(:hover, :focus-visible) { background: var(--nb-primary); color: var(--nb-on-accent); translate: none; box-shadow: none; }
 
-  /* ---------- Popover (<div popover class="nb-popover">) ---------- */
+  /* ---------- Popover (<div popover class="nb-popover">) ----------
+     Native popover API: call showPopover() and the browser handles the top
+     layer, light dismiss (click outside / Escape) and anchor positioning.
+     :popover-open is the state pseudo-class for visible popovers. */
   .nb-popover { width: min(22rem, calc(100vw - 2rem)); padding: var(--nb-space-5); }
   .nb-popover:popover-open { animation: nb-pop var(--nb-slow) var(--nb-ease); }
 
-  /* ---------- Tooltip ---------- */
+  /* ---------- Tooltip ----------
+     CSS-only reveal on :hover or :focus-within (so keyboard users get it too).
+     Opacity and visibility both transition, and the ::after pseudo-element
+     creates an invisible bridge across the 12px gap so the pointer can travel
+     from the trigger onto the tooltip without it disappearing.
+     .is-dismissed, toggled by behaviors.js on Escape, forces it hidden. */
   .nb-tooltip { position: relative; display: inline-block; }
   .nb-tooltip > [role="tooltip"] {
     position: absolute;
@@ -94,7 +130,10 @@
   .nb-tooltip:is(:hover, :focus-within) > [role="tooltip"] { opacity: 1; visibility: visible; translate: -50% 0; }
   .nb-tooltip.is-dismissed > [role="tooltip"] { opacity: 0; visibility: hidden; }
 
-  /* ---------- Toasts ---------- */
+  /* ---------- Toasts ----------
+     The fixed region ignores pointer events so it never blocks clicks on the
+     page underneath; each .nb-toast re-enables them for its close button.
+     Toasts can take a tone class (.nb-tone-danger, etc.) via --nb-fill. */
   .nb-toast-region { position: fixed; right: var(--nb-space-5); bottom: var(--nb-space-5); z-index: 60; display: flex; flex-direction: column; gap: var(--nb-space-4); width: min(22rem, calc(100vw - 3rem)); pointer-events: none; }
   .nb-toast {
     display: flex;
@@ -112,6 +151,8 @@
   }
   .nb-toast button { flex: none; }
 
+  /* Keyframes shared by the overlays above: a tight scale-in for popups and
+     directional slides for drawers/toasts. Reduced motion removes them all. */
   @keyframes nb-pop { from { opacity: 0; scale: .94; } }
   @keyframes nb-from-right { from { translate: 100% 0; opacity: 0; } }
   @keyframes nb-from-left { from { translate: -100% 0; opacity: 0; } }

@@ -1,12 +1,27 @@
-/*! BRUTAL base - styles for plain HTML elements (optional module).
- * Selectors use :where(), so a single class of yours overrides any of them.
- * Skip this file if your project already has its own element styles.
+/*! BRUTAL base - styles for bare HTML elements (optional module).
+ *
+ * read this file top to bottom in the same order as the page flow:
+ * document defaults -> contextual colors -> typography -> code -> forms ->
+ * tables -> media -> disclosure -> dialog.
+ *
+ * WHY :where() IS EVERYWHERE
+ *   :where() contributes zero specificity. Combined with the nb.base layer,
+ *   this means a single class in your own CSS (or any rule in a later module)
+ *   beats these defaults without !important. The goal is "helps, does not
+ *   impose": you can load this file on an existing site and override one
+ *   element at a time. If your project already styles bare tags, skip this
+ *   file and use tokens.css + components.css instead.
  */
 @layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
 
 @layer nb.base {
+  /* Borders and padding are included in width/height, so the 3px borders used
+     everywhere never make a grid or input overflow its column. */
   :where(*, *::before, *::after) { box-sizing: border-box; }
 
+  /* Document-level defaults live on <html>; <body> only resets the browser
+     margin and fills the viewport. scrollbar-color uses the theme tokens so
+     native scrollbars match the page in both light and dark mode. */
   :where(html) {
     background: var(--nb-bg);
     color: var(--nb-ink);
@@ -16,14 +31,22 @@
     -webkit-text-size-adjust: 100%;
   }
   :where(body) { margin: 0; min-height: 100vh; }
+  /* Selection is a solid accent block, not a translucent tint. */
   ::selection { background: var(--nb-accent); color: var(--nb-on-accent); }
+  /* Keyboard focus is always visible: a dashed outline in the link color
+     reads clearly on both light and saturated fills. */
   :where(:focus-visible) { outline: 3px dashed var(--nb-link); outline-offset: 3px; }
 
-  /* A subtree with its own theme must repaint its text. */
+  /* A subtree with data-theme changes color-scheme (tokens.css), which changes
+     --nb-ink; this line makes <body> or a <div> repaint its inherited text. */
   :where([data-theme]) { color: var(--nb-ink); }
 
-  /* Elements with their own neutral surface go back to theme colors,
-     even when nested inside a colored (toned) container. */
+  /* CONTEXTUAL COLOR RESET
+     Tones like .nb-tone-primary reassign --nb-ink and --nb-border on a parent
+     so its text stays readable on the bright fill. But controls, tables and
+     code blocks paint their own neutral surface inside that parent, so they
+     must point the contextual colors back to the theme palette; otherwise
+     their white input text would disappear on a white input background. */
   :where(input, select, textarea, button, table, details, dialog, pre, figcaption,
          fieldset, code, kbd, samp, var) {
     --nb-ink: var(--nb-theme-ink);
@@ -33,7 +56,12 @@
     --nb-link: var(--nb-theme-link);
   }
 
-  /* ---------- Typography ---------- */
+  /* ---------- Typography ----------
+     Headings use the heavy display face; only h1-h3 are uppercase so a long
+     document still has quieter subheadings. text-wrap: balance avoids orphan
+     words in headings, text-wrap: pretty improves line ends in paragraphs.
+     Block spacing comes from a single scale, and the :last-child rule avoids
+     a trailing gap inside cards and grid cells. */
   :where(h1, h2, h3, h4, h5, h6) {
     margin: 0 0 var(--nb-space-3);
     font-family: var(--nb-font-display);
@@ -57,6 +85,9 @@
   :where(sub, sup) { font-size: .7em; line-height: 0; }
   :where(del, s) { color: var(--nb-ink-muted); text-decoration-thickness: 2px; }
   :where(u) { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  /* Highlights and insertions look like a stamped strip of color.
+     box-decoration-break: clone repeats the border and padding on every line
+     when a highlighted phrase wraps, instead of only at the first and last. */
   :where(mark, ins) {
     background: var(--nb-primary);
     color: var(--nb-on-accent);
@@ -67,9 +98,12 @@
     box-decoration-break: clone;
   }
   :where(ins) { background: var(--nb-success); }
+  /* Dotted underline signals "hover for a definition" without italicizing. */
   :where(abbr[title], dfn) { font-style: normal; text-decoration: underline dotted 2px; text-underline-offset: 3px; }
   :where(abbr[title]) { cursor: help; }
   :where(address) { font-style: normal; }
+  /* Quote: a thick yellow bar on the reading side plus a small hard shadow.
+     It also resets the contextual colors so links inside a quote stay themed. */
   :where(blockquote) {
     padding: var(--nb-space-4) var(--nb-space-5);
     background: var(--nb-surface);
@@ -84,19 +118,27 @@
   }
   :where(blockquote footer) { margin-top: var(--nb-space-2); font: 700 .8rem var(--nb-font-mono); color: var(--nb-ink-muted); }
 
+  /* Links are underlined rather than relying on color alone; hovering paints
+     a flat yellow block behind them, which is the library's standard feedback. */
   :where(a) { color: var(--nb-link); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   :where(a:visited) { color: var(--nb-link-visited); }
   :where(a:hover) { background: var(--nb-primary); color: var(--nb-on-accent); }
 
+  /* Lists: heavy markers, tight rhythm between items. Description lists use
+     a two-column grid so term and definition align without extra markup. */
   :where(ul, ol) { padding-inline-start: 1.4rem; }
   :where(li + li) { margin-top: var(--nb-space-1); }
   :where(li)::marker { font-weight: 800; }
   :where(dl) { display: grid; grid-template-columns: auto 1fr; gap: var(--nb-space-2) var(--nb-space-4); }
   :where(dt) { font: 800 .8rem/1.9 var(--nb-font-mono); text-transform: uppercase; }
   :where(dd) { margin: 0; }
+  /* Section divider is a solid line, not a soft hairline or gradient. */
   :where(hr) { border: 0; border-top: var(--nb-bw) solid var(--nb-border); margin: var(--nb-space-7) 0; }
 
-  /* ---------- Code ---------- */
+  /* ---------- Code ----------
+     Inline code gets a bordered chip on the info surface; kbd has a thicker
+     bottom edge so it reads like a physical key. Inside <pre> the chip is
+     removed (pre code) so multi-line blocks have one single frame. */
   :where(code, kbd, samp, var, pre) { font-family: var(--nb-font-mono); font-size: .9em; }
   :where(code, kbd, samp, var) {
     background: var(--nb-surface-info);
@@ -118,8 +160,17 @@
   }
   :where(pre code) { background: none; border: 0; padding: 0; font-size: 1em; overflow-wrap: normal; }
 
-  /* ---------- Forms ---------- */
+  /* ---------- Forms ----------
+     Native controls are the hardest part of neo-brutalism: browsers draw them
+     with rounded corners and engine-specific internals. The strategy here is:
+     start from `font: inherit`, give text fields one shared bordered box,
+     replace checkbox/radio/range/color internals via ::before and vendor
+     pseudo-elements, then reset disabled and invalid states.
+     Note `translate` (not `transform`) for hover and focus lifts: it composes
+     with any transform your own CSS applies and cannot clobber it. */
   :where(button, input, select, textarea) { font: inherit; color: var(--nb-ink); }
+  /* Text-like inputs share one box; checkbox, radio, range and hidden are
+     excluded because they are drawn below with custom shapes. */
   :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]), select, textarea) {
     background-color: var(--nb-surface);
     border: var(--nb-bw) solid var(--nb-border);
@@ -129,6 +180,9 @@
     max-width: 100%;
     transition: box-shadow var(--nb-fast), translate var(--nb-fast);
   }
+  /* Keyboard focus lifts the field and grows its hard shadow, so focus is
+     obvious even in addition to the dashed outline from :focus-visible.
+     Buttons and color pickers are excluded because they have their own rules. */
   :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="button"], [type="reset"]), select, textarea):where(:focus-visible) {
     translate: -2px -2px;
     box-shadow: var(--nb-shadow-md) var(--nb-shadow-md) 0 var(--nb-shadow);
@@ -136,6 +190,8 @@
   :where(textarea) { min-height: 7rem; resize: vertical; }
   :where(input, textarea)::placeholder { color: var(--nb-ink-muted); opacity: 1; }
   :where(select) { cursor: pointer; }
+  /* Single-row <select> hides the native arrow and draws a square chevron
+     from two 45-degree gradients. Multi-line selects keep their native UI. */
   :where(select:not([multiple], [size])) {
     appearance: none;
     padding-inline-end: 2.5rem;
@@ -147,6 +203,9 @@
   }
   :where(option, optgroup) { background: var(--nb-surface); color: var(--nb-theme-ink); }
 
+  /* Buttons (including submit/reset input types) behave like physical stamps:
+     hover lifts up-left with a bigger shadow, active presses down-right until
+     the shadow disappears. Mono uppercase type keeps them distinct from text. */
   :where(button, input[type="submit"], input[type="reset"], input[type="button"]) {
     min-height: 2.75rem;
     padding: .55rem 1rem;
@@ -171,6 +230,10 @@
     box-shadow: 0 0 0 var(--nb-shadow);
   }
 
+  /* Checkbox and radio are rebuilt from scratch: the input itself is a square
+     (or a circle for radios, controlled by --nb-radio-radius) and ::before is
+     the inner mark, scaled from 0 to 1 when checked. The checkmark is a
+     polygon clip-path, so it stays crisp at any zoom and needs no icon font. */
   :where(input[type="checkbox"], input[type="radio"]) {
     appearance: none;
     flex: none;
@@ -200,12 +263,18 @@
   :where(input:checked, input:indeterminate):where([type="checkbox"], [type="radio"]) { background: var(--nb-primary); }
   :where(input:checked):where([type="checkbox"], [type="radio"])::before { scale: 1; }
 
+  /* Range sliders: WebKit and Firefox expose different pseudo-elements and
+     size their tracks differently, so both engines get explicit rectangular
+     tracks and thick square thumbs. Negative margin-top on the WebKit thumb
+     centers it on the taller track (WebKit aligns thumbs to the top edge). */
   :where(input[type="range"]) { appearance: none; width: 100%; height: 1.75rem; margin: 0; background: transparent; cursor: pointer; }
   :where(input[type="range"])::-webkit-slider-runnable-track { height: 12px; background: var(--nb-surface-alt); border: var(--nb-bw-thin) solid var(--nb-border); }
   :where(input[type="range"])::-moz-range-track { height: 8px; background: var(--nb-surface-alt); border: var(--nb-bw-thin) solid var(--nb-border); }
   :where(input[type="range"])::-webkit-slider-thumb { appearance: none; width: 20px; height: 28px; margin-top: -10px; background: var(--nb-primary); border: var(--nb-bw) solid var(--nb-on-accent); box-shadow: 2px 2px 0 var(--nb-shadow); }
   :where(input[type="range"])::-moz-range-thumb { width: 14px; height: 22px; border-radius: var(--nb-radius); background: var(--nb-primary); border: var(--nb-bw) solid var(--nb-on-accent); box-shadow: 2px 2px 0 var(--nb-shadow); }
 
+  /* Color picker: strip the native padding and square off the swatch in both
+     engines. File input's button gets the same cyan chip treatment as a badge. */
   :where(input[type="color"]) { width: 4rem; padding: 4px; cursor: pointer; }
   :where(input[type="color"])::-webkit-color-swatch-wrapper { padding: 0; }
   :where(input[type="color"])::-webkit-color-swatch { border: var(--nb-bw-thin) solid var(--nb-border); border-radius: var(--nb-radius); }
@@ -221,6 +290,11 @@
     cursor: pointer;
   }
 
+  /* Disabled controls lose their shadow and switch to a dashed border, so
+     "cannot interact" is visible without relying only on reduced opacity.
+     :user-invalid only triggers after the user edits the field (unlike :invalid,
+     which fires on an empty required field before any interaction); the
+     [aria-invalid] hook lets scripts mark custom validation errors too. */
   :where(button, input, select, textarea):where(:disabled) {
     opacity: .55;
     cursor: not-allowed;
@@ -232,6 +306,7 @@
     box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-danger);
   }
 
+  /* Fieldset is a bordered group; legend sits on top as a yellow mono tag. */
   :where(fieldset) {
     min-width: 0;
     margin: 0 0 var(--nb-space-5);
@@ -248,6 +323,12 @@
   }
   :where(label) { font-weight: 700; }
 
+  /* ---------- Progress and meter ----------
+     Both get the same outer frame and hard shadow. Their filled portion needs
+     engine-specific pseudo-elements; indeterminate progress uses a repeating
+     diagonal stripe animation driven by --nb-slow (zeroed for reduced motion).
+     Native <meter> varies between engines, so .nb-meter in components.css is
+     the choice when identical rendering is required. */
   :where(progress, meter) { display: block; width: 100%; height: 1.75rem; box-shadow: var(--nb-shadow-sm) var(--nb-shadow-sm) 0 var(--nb-shadow); }
   :where(progress) {
     appearance: none;
@@ -281,7 +362,11 @@
   :where(meter):-moz-meter-sub-optimum::-moz-meter-bar { background: var(--nb-warning); }
   :where(meter):-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--nb-danger); }
 
-  /* ---------- Tables ---------- */
+  /* ---------- Tables ----------
+     The caption doubles as a yellow display-font title strip attached to the
+     top of the frame; head and foot rows invert to the theme ink. Zebra rows
+     use color-mix against --nb-surface-alt so they remain subtle on both
+     themes, and hovering tints the row with the secondary accent. */
   :where(table) {
     width: 100%;
     border-collapse: collapse;
@@ -311,7 +396,11 @@
   :where(tbody tr:nth-child(even)) { background: color-mix(in srgb, var(--nb-surface-alt) 60%, var(--nb-surface)); }
   :where(tbody tr:hover) { background: color-mix(in srgb, var(--nb-secondary) 28%, var(--nb-surface)); }
 
-  /* ---------- Media (no frames by default: add .nb-frame) ---------- */
+  /* ---------- Media ----------
+     Frames are opt-in: images, video and canvas get only safety constraints
+     here, and .nb-frame from components.css adds the border and shadow. This
+     prevents double borders on already-framed artwork (posters, logos, SVGs).
+     <iframe> is the exception because browsers give it a native border. */
   :where(img, video, canvas, iframe) { max-width: 100%; }
   :where(img, video, canvas) { height: auto; }
   :where(iframe) { border: var(--nb-bw) solid var(--nb-border); }
@@ -324,7 +413,11 @@
     font: 600 .8rem/1.45 var(--nb-font-mono);
   }
 
-  /* ---------- Disclosure and dialog ---------- */
+  /* ---------- Disclosure and dialog ----------
+     <details> replaces the browser triangle with "+"/"−" and animates the
+     content via ::details-content. interpolate-size: allow-keywords lets
+     block-size transition to `auto`, which CSS could not animate before.
+     <dialog> uses the native top-layer modal and a solid dark ::backdrop. */
   :where(details) {
     margin-bottom: var(--nb-space-4);
     background: var(--nb-surface);

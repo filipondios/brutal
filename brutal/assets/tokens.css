@@ -1,21 +1,47 @@
-/*! BRUTAL tokens - the only file every other module needs.
- * Override any --nb-* variable in your own CSS to re-theme.
+/*! BRUTAL tokens - the single file every other module depends on.
  *
- * Theme: follows the operating system. Force one with
- * data-theme="light" or data-theme="dark" on <html> or on any subtree.
+ * Nothing here draws a border or sets a font on an element: this file only
+ * defines the vocabulary (colors, sizes, spacing, type, motion) that the
+ * other modules consume. To re-theme the library, override any --nb-* token
+ * in your own (unlayered) CSS; you never need to edit these files.
+ *
+ * THEME FLOW
+ *   `color-scheme` tells the browser which UI to use for native widgets and
+ *   scrollbars. `light-dark(lightValue, darkValue)` resolves each color from
+ *   that scheme with one declaration, so there is no duplicated dark block.
+ *   By default :root uses `light dark` (follow the OS). Adding
+ *   data-theme="light" or data-theme="dark" to <html> - or to any container -
+ *   switches color-scheme for that subtree, which switches every light-dark()
+ *   value inside it. That is how the demo can render a dark footer inside a
+ *   light page with a single attribute.
+ *
+ * TWO LEVELS OF COLOR
+ *   --nb-theme-* are fixed palette colors for the current theme.
+ *   --nb-ink, --nb-ink-muted, --nb-ink-inverse, --nb-border and --nb-link are
+ *   contextual: base.css and components.css point them back at --nb-theme-* on
+ *   neutral surfaces, while a tone class (.nb-tone-primary, etc.) repoints
+ *   them to readable colors on a bright fill. This is why text on an accent
+ *   stays legible in both light and dark mode.
  */
 @layer nb.tokens, nb.base, nb.components, nb.overlays, nb.patterns;
 
-/* Lets single-element variables (--nb-fill) stay off descendants. */
+/* @property makes --nb-fill non-inheriting: a tone sets --nb-fill on a button
+   or card without leaking that background color to its children. */
 @property --nb-fill { syntax: "*"; inherits: false; }
 
 @layer nb.tokens {
+  /* :where() has zero specificity, so a plain `:root { color-scheme: ... }`
+     in project CSS wins without !important. */
   :where(:root) { color-scheme: light dark; }
   :where([data-theme="light"]) { color-scheme: light; }
   :where([data-theme="dark"]) { color-scheme: dark; }
 
+  /* Applied to both :root and any themed subtree so a subtree always has the
+     full set of tokens even when it sits inside another theme. */
   :where(:root, [data-theme]) {
-    /* Neutrals. Dark mode: each level is clearly lighter than the one below. */
+    /* Neutrals, ordered from page background up to raised surfaces. In dark
+       mode each level is clearly lighter than the one below it, so stacked
+       boxes stay distinguishable without gradients or blur. */
     --nb-bg:          light-dark(#f3efe4, #121217);
     --nb-surface:     light-dark(#ffffff, #22222c);
     --nb-surface-alt: light-dark(#fff3b8, #343444);
@@ -23,13 +49,15 @@
     --nb-theme-ink:       light-dark(#111111, #f6f4ee);
     --nb-theme-ink-muted: light-dark(#4a473f, #c9c6d3);
     --nb-theme-border:    light-dark(#111111, #e9e6f2);
-    /* In dark mode the shadow differs from the border, so depth stays readable. */
+    /* In dark mode the shadow is a lighter violet instead of white, so the
+       offset shadow reads as depth rather than as a second thick border. */
     --nb-shadow:          light-dark(#111111, #77729c);
     --nb-theme-link:      light-dark(#1414c8, #8adcff);
     --nb-link-visited:    light-dark(#6d1b91, #dcb4ff);
     --nb-backdrop:        light-dark(rgb(17 17 17 / .7), rgb(0 0 0 / .78));
 
-    /* Accent fills. Text on them is always --nb-on-accent. */
+    /* Flat accent fills. --nb-on-accent is the text color on every accent in
+       both themes (near-black), which keeps contrast predictable. */
     --nb-primary:   light-dark(#ffde00, #ffd91f);
     --nb-secondary: light-dark(#29d3ff, #52d2fa);
     --nb-accent:    light-dark(#ff6b98, #ff85a9);
@@ -38,7 +66,9 @@
     --nb-danger:    light-dark(#ff6464, #ff7d7d);
     --nb-on-accent: #111111;
 
-    /* Contextual colors: components read these; tones and surfaces reassign them. */
+    /* Defaults for the contextual colors. Rules in base.css and components.css
+       read these four names rather than --nb-theme-* directly, so a tone class
+       can swap them on one element without rewriting every component rule. */
     --nb-ink: var(--nb-theme-ink);
     --nb-ink-muted: var(--nb-theme-ink-muted);
     --nb-ink-inverse: var(--nb-bg);
@@ -46,8 +76,14 @@
     --nb-link: var(--nb-theme-link);
   }
 
+  /* Shape, spacing, type and motion do not depend on the theme, so they live
+     on :root alone (not on [data-theme]). */
   :where(:root) {
-    /* Shape */
+    /* Borders: 3px outside a component, 2px for inner dividers and badges.
+       --nb-radius is 0 by default (square corners across the whole library);
+       --nb-radio-radius only affects radio buttons, which stay round unless a
+       project sets it to 0px like demo/demo.css does. Shadow sizes are hard
+       offsets with zero blur: the number is both x and y displacement. */
     --nb-bw: 3px;
     --nb-bw-thin: 2px;
     --nb-radius: 0px;
@@ -56,7 +92,9 @@
     --nb-shadow-md: 5px;
     --nb-shadow-lg: 10px;
 
-    /* Spacing. Gaps between shadowed boxes should be at least --nb-space-5. */
+    /* Single spacing scale; every module uses these instead of magic numbers.
+       Leave at least --nb-space-5 between shadowed boxes so their shadows do
+       not collide, which is what makes the flat blocks read as separate. */
     --nb-space-1: .25rem;
     --nb-space-2: .5rem;
     --nb-space-3: .75rem;
@@ -65,13 +103,17 @@
     --nb-space-6: 2rem;
     --nb-space-7: 3rem;
 
-    /* Type */
+    /* Three roles: heavy display for headings, readable sans for body copy,
+       monospace for labels, badges, buttons and metadata. System stacks avoid
+       web fonts and keep the kit dependency-free. */
     --nb-font-sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     --nb-font-display: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif;
     --nb-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-    /* Code surfaces (editor and terminal share these), dark in both page themes.
-       Palette: "Sunset" theme for Helix by Egor Afanasin, https://github.com/pithecantrope/sunset */
+    /* Code surfaces used by .nb-terminal and .nb-editor stay dark in BOTH page
+       themes, like a real terminal window sitting on a light desk. The named
+       palette is "Sunset" for Helix by Egor Afanasin:
+       https://github.com/pithecantrope/sunset */
     --nb-code-bg:        #111111;
     --nb-code-panel:     #222222;
     --nb-code-selection: #333333;
@@ -89,7 +131,10 @@
     --nb-code-sky:       #77aaaa;
     --nb-code-wine:      #775599;
 
-    /* Motion */
+    /* Motion: short and physical. --nb-fast for hover/press, --nb-slow for
+       entering panels and width transitions; --nb-ease overshoots slightly to
+       give the "stamped" feel. Reduced-motion overrides zero out durations
+       centrally here, so every animation driven by these tokens stops too. */
     --nb-fast: 90ms;
     --nb-slow: 220ms;
     --nb-ease: cubic-bezier(.2, .9, .3, 1.4);
